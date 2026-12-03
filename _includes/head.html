@@ -1,0 +1,24 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- if page.url == "/" -%}
+  {%- assign seitentitel = site.title | append: " – " | append: site.untertitel -%}
+{%- else -%}
+  {%- assign seitentitel = page.title | append: " · " | append: site.title -%}
+{%- endif -%}
+{%- assign beschreibung = page.beschreibung | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 -%}
+<title>{{ seitentitel }}</title>
+<meta name="description" content="{{ beschreibung | escape }}">
+<meta property="og:title" content="{{ seitentitel | escape }}">
+<meta property="og:description" content="{{ beschreibung | escape }}">
+<meta property="og:type" content="{% if page.collection == 'posts' %}article{% else %}website{% endif %}">
+<meta property="og:locale" content="de_DE">
+{%- assign ogbild = page.titelbild | default: page.foto -%}
+{%- if ogbild and ogbild != "" %}
+<meta property="og:image" content="{{ ogbild | absolute_url }}">
+{%- endif %}
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="preload" href="{{ '/assets/fonts/instrument-serif-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/newsreader-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+<meta name="theme-color" content="#f3ede2">

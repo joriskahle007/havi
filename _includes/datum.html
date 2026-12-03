@@ -1,0 +1,13 @@
+{%- comment -%}
+  Deutsches Datum. Aufruf: {% include datum.html d=page.date %}
+  Optional: kurz=true  ->  "3. Dez. 2026"
+{%- endcomment -%}
+{%- if include.d -%}
+{%- if include.kurz -%}
+{%- assign monate = "Jan.,Feb.,März,Apr.,Mai,Juni,Juli,Aug.,Sept.,Okt.,Nov.,Dez." | split: "," -%}
+{%- else -%}
+{%- assign monate = "Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember" | split: "," -%}
+{%- endif -%}
+{%- assign m = include.d | date: "%-m" | minus: 1 -%}
+{{ include.d | date: "%-d" }}. {{ monate[m] }} {{ include.d | date: "%Y" }}
+{%- endif -%}

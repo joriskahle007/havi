@@ -1,0 +1,13 @@
+{%- assign buchstaben = "A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z" | split: "," -%}
+<ol class="alphabet" aria-label="Würfe von A bis Z">
+  {%- for b in buchstaben -%}
+  {%- assign w = site.wuerfe | where: "buchstabe", b | first -%}
+  {%- if w %}
+  <li class="alphabet__feld alphabet__feld--{{ w.status }}">
+    <a href="{{ w.url | relative_url }}" title="{{ b }}-Wurf">{{ b }}<span class="sr">-Wurf</span></a>
+  </li>
+  {%- else %}
+  <li class="alphabet__feld" aria-hidden="true"><span>{{ b }}</span></li>
+  {%- endif -%}
+  {%- endfor %}
+</ol>

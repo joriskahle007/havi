@@ -1,0 +1,19 @@
+{%- assign f = include.farbe | downcase -%}
+{%- case f -%}
+{%- when "rot" -%}{%- assign hex = "#b8382e" -%}
+{%- when "blau" -%}{%- assign hex = "#2f5d9e" -%}
+{%- when "hellblau" -%}{%- assign hex = "#7fb0d8" -%}
+{%- when "grün" or "gruen" -%}{%- assign hex = "#3f7a4a" -%}
+{%- when "hellgrün" or "hellgruen" -%}{%- assign hex = "#9bc46a" -%}
+{%- when "gelb" -%}{%- assign hex = "#e2b33b" -%}
+{%- when "orange" -%}{%- assign hex = "#dd7a2c" -%}
+{%- when "lila" or "violett" -%}{%- assign hex = "#7a4f9a" -%}
+{%- when "rosa" or "pink" -%}{%- assign hex = "#e39ab4" -%}
+{%- when "türkis" or "tuerkis" -%}{%- assign hex = "#2e9c9a" -%}
+{%- when "braun" -%}{%- assign hex = "#7a5236" -%}
+{%- when "schwarz" -%}{%- assign hex = "#222222" -%}
+{%- when "weiß" or "weiss" -%}{%- assign hex = "#fbfaf6" -%}
+{%- when "grau" -%}{%- assign hex = "#8d8a85" -%}
+{%- else -%}{%- assign hex = include.farbe | default: "transparent" -%}
+{%- endcase -%}
+<span class="halsband" style="--farbe: {{ hex }}" title="Halsband {{ include.farbe }}" aria-hidden="true"></span>

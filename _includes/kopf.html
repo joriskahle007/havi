@@ -1,0 +1,23 @@
+<header class="kopf">
+  <div class="kopf__zeile">
+    <span>{{ site.untertitel }}</span>
+    <span>{{ site.ort }} · seit {{ site.seit }}</span>
+  </div>
+  <div class="kopf__innen">
+    <a class="marke" href="{{ '/' | relative_url }}" {% if page.url == "/" %}aria-current="page"{% endif %}>
+      <span class="marke__zeichen" aria-hidden="true">H</span>
+      <span class="marke__text">{{ site.title }}</span>
+    </a>
+    <nav class="navi" aria-label="Hauptnavigation">
+      <ul>
+        {%- for punkt in site.data.navigation %}
+        {%- assign aktiv = false -%}
+        {%- if page.url contains punkt.url -%}{%- assign aktiv = true -%}{%- endif -%}
+        {%- if punkt.url == "/wuerfe/" and page.collection == "wuerfe" -%}{%- assign aktiv = true -%}{%- endif -%}
+        {%- if punkt.url == "/tagebuch/" and page.collection == "posts" -%}{%- assign aktiv = true -%}{%- endif %}
+        <li><a href="{{ punkt.url | relative_url }}"{% if aktiv %} aria-current="page"{% endif %}>{{ punkt.titel }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>

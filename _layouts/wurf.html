@@ -1,0 +1,108 @@
+---
+layout: grund
+---
+{%- assign eintraege = site.posts | where: "wurf", page.buchstabe -%}
+{%- assign alle = site.wuerfe | sort: "buchstabe" -%}
+<article class="rahmen wurf">
+  <header class="wurf__kopf">
+    <span class="wurf__buchstabe" aria-hidden="true">{{ page.buchstabe }}</span>
+    <div class="wurf__titel">
+      <p class="etikett">Wurf {{ page.buchstabe }} · {{ page.mutter | default: "Hummel" }} &times; {{ page.vater.name | default: "Rüde noch offen" }}</p>
+      <h1>Der {{ page.buchstabe }}-Wurf</h1>
+      {% include status.html s=page.status %}
+      {% if page.einleitung %}<p class="vorspann">{{ page.einleitung }}</p>{% endif %}
+    </div>
+  </header>
+
+  <dl class="eckdaten">
+    <div><dt>Mutter</dt><dd>{{ page.mutter | default: "Hummel" }}</dd></div>
+    <div><dt>Vater</dt><dd>{{ page.vater.name | default: "noch offen" }}</dd></div>
+    {% if page.deckdatum %}<div><dt>Gedeckt</dt><dd>{% include datum.html d=page.deckdatum kurz=true %}</dd></div>{% endif %}
+    {% if page.geburt %}
+    <div><dt>Geboren</dt><dd>{% include datum.html d=page.geburt kurz=true %}</dd></div>
+    {% elsif page.erwartet %}
+    <div><dt>Erwartet</dt><dd>{{ page.erwartet }}</dd></div>
+    {% endif %}
+    {% if page.welpen.size > 0 %}
+    {%- assign rueden = page.welpen | where: "geschlecht", "Rüde" | size -%}
+    {%- assign huendinnen = page.welpen | where: "geschlecht", "Hündin" | size -%}
+    <div><dt>Welpen</dt><dd>{{ huendinnen }} ♀ · {{ rueden }} ♂</dd></div>
+    {% endif %}
+  </dl>
+
+  <div class="fliesstext initial">
+    {{ content }}
+  </div>
+
+  {% if page.vater %}
+  <section class="abschnitt">
+    <h2>Die Eltern</h2>
+    <div class="eltern">
+      <figure class="eltern__teil">
+        <div class="abzug">{% include foto.html src=page.mutter_foto alt=page.mutter %}</div>
+        <figcaption>
+          <span class="etikett">Mutter</span>
+          <strong>{{ page.mutter | default: "Hummel" }}</strong>
+          <a href="{{ '/hummel/' | relative_url }}">Mehr über Hummel</a>
+        </figcaption>
+      </figure>
+      <figure class="eltern__teil">
+        <div class="abzug abzug--rechts">{% include foto.html src=page.vater.foto alt=page.vater.name %}</div>
+        <figcaption>
+          <span class="etikett">Vater</span>
+          <strong>{{ page.vater.name | default: "noch offen" }}</strong>
+          {% if page.vater.text %}<span>{{ page.vater.text }}</span>{% endif %}
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="abschnitt">
+    <h2>Die Welpen</h2>
+    {% if page.welpen.size > 0 %}
+    <ul class="welpen">
+      {% for w in page.welpen %}
+      <li class="welpe">
+        <div class="welpe__foto">{% include foto.html src=w.foto alt=w.name %}</div>
+        <div class="welpe__info">
+          <h3>{% if w.halsband %}{% include halsband.html farbe=w.halsband %}{% endif %}{{ w.name }}</h3>
+          <p class="welpe__daten">
+            {{ w.geschlecht }}{% if w.farbe %} · {{ w.farbe }}{% endif %}{% if w.halsband %} · Halsband {{ w.halsband }}{% endif %}
+          </p>
+          {% if w.text %}<p>{{ w.text }}</p>{% endif %}
+          {% include status.html s=w.status %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="hinweis">Sobald die Welpen geboren sind, stellen wir sie hier einzeln vor – mit Halsbandfarbe, Fotos und wöchentlichen Neuigkeiten. Interesse an einem Welpen aus diesem Wurf? <a href="{{ '/kontakt/' | relative_url }}">Schreiben Sie uns.</a></p>
+    {% endif %}
+  </section>
+
+  {% if page.bilder %}
+  <section class="abschnitt">
+    <h2>Fotos</h2>
+    {% include galerie.html bilder=page.bilder %}
+  </section>
+  {% endif %}
+
+  <section class="abschnitt">
+    <h2>Tagebuch zum {{ page.buchstabe }}-Wurf</h2>
+    {% if eintraege.size > 0 %}
+      {% include eintragsliste.html eintraege=eintraege %}
+    {% else %}
+      <p class="hinweis">Noch keine Einträge – das erste folgt bald.</p>
+    {% endif %}
+  </section>
+
+  {% if alle.size > 1 %}
+  <nav class="blaettern" aria-label="Weitere Würfe">
+    {% for w in alle %}{% if w.url == page.url %}
+      {% unless forloop.first %}{% assign v = forloop.index0 | minus: 1 %}<a class="blaettern__zurueck" href="{{ alle[v].url | relative_url }}">← {{ alle[v].buchstabe }}-Wurf</a>{% endunless %}
+      {% unless forloop.last %}<a class="blaettern__weiter" href="{{ alle[forloop.index].url | relative_url }}">{{ alle[forloop.index].buchstabe }}-Wurf →</a>{% endunless %}
+    {% endif %}{% endfor %}
+  </nav>
+  {% endif %}
+</article>

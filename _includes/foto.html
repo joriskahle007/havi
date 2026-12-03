@@ -1,0 +1,9 @@
+{%- comment -%}
+  Ein Foto oder – solange noch keins da ist – ein Platzhalter.
+  {% include foto.html src="/assets/bilder/hummel/portrait.jpg" alt="Hummel im Garten" %}
+{%- endcomment -%}
+{%- if include.src and include.src != "" -%}
+<img src="{{ include.src | relative_url }}" alt="{{ include.alt | escape }}" loading="lazy" decoding="async">
+{%- else -%}
+<span class="platzhalter" role="img" aria-label="Foto folgt"><span>Foto folgt</span></span>
+{%- endif -%}

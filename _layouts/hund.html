@@ -1,0 +1,68 @@
+---
+layout: grund
+---
+<article class="rahmen hund">
+  <header class="hund__kopf">
+    <div class="hund__titel">
+      <p class="etikett">Unsere Hündin</p>
+      <h1>{{ page.title }}</h1>
+      {% if page.zuchtname %}<p class="hund__zuchtname">{{ page.zuchtname }}</p>{% endif %}
+      {% if page.einleitung %}<p class="vorspann">{{ page.einleitung }}</p>{% endif %}
+    </div>
+    <figure class="abzug abzug--rechts">
+      {% include foto.html src=page.foto alt=page.title %}
+      <figcaption>{{ page.foto_text | default: page.title }}</figcaption>
+    </figure>
+  </header>
+
+  <div class="hund__raster">
+    <aside class="hund__seitenspalte">
+      {% if page.steckbrief %}
+      <section class="kasten">
+        <h2 class="etikett">Steckbrief</h2>
+        <dl class="daten">
+          {% for z in page.steckbrief %}<dt>{{ z.label }}</dt><dd>{{ z.wert }}</dd>{% endfor %}
+        </dl>
+      </section>
+      {% endif %}
+      {% if page.gesundheit %}
+      <section class="kasten">
+        <h2 class="etikett">Gesundheit &amp; Zucht</h2>
+        <dl class="daten">
+          {% for z in page.gesundheit %}<dt>{{ z.label }}</dt><dd>{{ z.wert }}</dd>{% endfor %}
+        </dl>
+      </section>
+      {% endif %}
+    </aside>
+
+    <div class="hund__haupt">
+      <div class="fliesstext initial">
+        {{ content }}
+      </div>
+
+      {% if page.chronik %}
+      <section class="chronik">
+        <h2>Chronik</h2>
+        <ol>
+          {% for c in page.chronik %}
+          <li>
+            <span class="chronik__wann">{{ c.wann }}</span>
+            <div>
+              <h3>{{ c.titel }}</h3>
+              {% if c.text %}<p>{{ c.text }}</p>{% endif %}
+            </div>
+          </li>
+          {% endfor %}
+        </ol>
+      </section>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if page.bilder %}
+  <section class="abschnitt">
+    <h2>Fotoalbum</h2>
+    {% include galerie.html bilder=page.bilder %}
+  </section>
+  {% endif %}
+</article>

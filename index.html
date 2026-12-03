@@ -1,0 +1,77 @@
+---
+layout: grund
+title: Start
+---
+{%- assign hummel = site.pages | where: "url", "/hummel/" | first -%}
+{%- assign wuerfe = site.wuerfe | sort: "buchstabe" -%}
+{%- assign aktuell = wuerfe | last -%}
+
+<section class="rahmen auftakt">
+  <div class="auftakt__text">
+    <p class="etikett">Havaneser · {{ site.ort }}</p>
+    <h1>Hummel und ihre <em>Kinder</em>, von A&nbsp;bis&nbsp;Z.</h1>
+    <p class="vorspann">Wir sind eine kleine Familie mit einer großen Liebe zu Havanesern. Hier erzählen wir die Geschichte unserer Hündin Hummel: von ihren ersten Jahren bei uns bis zu ihren Würfen. Mit Tagebuch und vielen Fotos.</p>
+    <p class="auftakt__links">
+      <a class="knopf" href="{{ '/hummel/' | relative_url }}">Hummel kennenlernen</a>
+      <a class="textlink" href="{{ '/tagebuch/' | relative_url }}">Zum Tagebuch →</a>
+    </p>
+  </div>
+  <figure class="abzug abzug--rechts auftakt__bild">
+    {% include foto.html src=hummel.foto alt="Hummel" %}
+    <figcaption>{{ hummel.foto_text | default: "Hummel" }}</figcaption>
+  </figure>
+</section>
+
+{% if aktuell %}
+<section class="rahmen aktuell">
+  <div class="notiz">
+    <p class="etikett">Stand {% include datum.html d=site.time %}</p>
+    <div class="notiz__inhalt">
+      <span class="notiz__buchstabe" aria-hidden="true">{{ aktuell.buchstabe }}</span>
+      <div>
+        <h2>Der {{ aktuell.buchstabe }}-Wurf</h2>
+        {% include status.html s=aktuell.status %}
+        <p>{{ aktuell.einleitung }}</p>
+        <a class="textlink" href="{{ aktuell.url | relative_url }}">Alles zum {{ aktuell.buchstabe }}-Wurf →</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="rahmen abschnitt">
+  <div class="zweispaltig">
+    <div>
+      <h2>Ein Buchstabe pro Wurf</h2>
+      <p>Unter Züchtern ist es Tradition, die Würfe einer Zuchtstätte nach dem Alphabet zu benennen. Alle Welpen des ersten Wurfs tragen einen Namen mit A, im zweiten Wurf mit B, und so weiter. So erkennt man auf einen Blick, wer zusammen aufgewachsen ist.</p>
+    </div>
+    {% include alphabet.html %}
+  </div>
+</section>
+
+<section class="rahmen abschnitt">
+  <div class="abschnitt__kopf">
+    <h2>Aus dem Tagebuch</h2>
+    <a class="textlink" href="{{ '/tagebuch/' | relative_url }}">Alle Einträge →</a>
+  </div>
+  {% assign neueste = site.posts | slice: 0, 4 %}
+  {% include eintragsliste.html eintraege=neueste %}
+</section>
+
+<section class="rahmen abschnitt rasse">
+  <div class="zweispaltig">
+    <div class="fliesstext">
+      <h2>Warum Havaneser?</h2>
+      <p>Der Havaneser stammt aus Kuba und gehört zur Familie der Bichons. Er ist klein, aber robust. Er ist fröhlich, verspielt und sehr auf seine Menschen bezogen. Sein langes, seidiges Fell haart kaum, braucht dafür aber regelmäßige Pflege.</p>
+      <p>Für uns ist er der ideale Familienhund: anpassungsfähig, kinderlieb und immer dabei, wenn etwas los ist.</p>
+    </div>
+    <dl class="daten daten--gross">
+      <dt>Herkunft</dt><dd>Kuba, Mittelmeerraum</dd>
+      <dt>FCI-Standard</dt><dd>Nr. 250, Gruppe 9</dd>
+      <dt>Größe</dt><dd>23–27 cm Schulterhöhe</dd>
+      <dt>Fell</dt><dd>lang, weich, kaum haarend</dd>
+      <dt>Farben</dt><dd>alle Farben erlaubt</dd>
+      <dt>Wesen</dt><dd>fröhlich, sanft, anhänglich</dd>
+    </dl>
+  </div>
+</section>

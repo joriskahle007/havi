@@ -1,0 +1,45 @@
+---
+layout: grund
+---
+{%- if page.wurf -%}
+  {%- assign wurf = site.wuerfe | where: "buchstabe", page.wurf | first -%}
+{%- endif -%}
+<article class="rahmen eintrag">
+  <header class="seitenkopf">
+    <p class="etikett">
+      <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% include datum.html d=page.date %}</time>
+      {% if wurf %} · <a href="{{ wurf.url | relative_url }}">{{ wurf.buchstabe }}-Wurf</a>
+        {%- if wurf.geburt -%}
+          {%- assign t_geburt = wurf.geburt | date: "%s" | plus: 0 -%}
+          {%- assign t_eintrag = page.date | date: "%s" | plus: 0 -%}
+          {%- if t_eintrag >= t_geburt -%}
+            {%- assign tage = t_eintrag | minus: t_geburt | plus: 43200 | divided_by: 86400 | floor -%}
+            {%- assign lebenstag = tage | plus: 1 -%}
+            {%- assign woche = tage | divided_by: 7 | floor | plus: 1 %} · {{ lebenstag }}. Lebenstag, {{ woche }}. Lebenswoche
+          {%- endif -%}
+        {%- endif -%}
+      {% endif %}
+    </p>
+    <h1>{{ page.title }}</h1>
+    {% if page.beschreibung %}<p class="vorspann">{{ page.beschreibung }}</p>{% endif %}
+  </header>
+
+  {% if page.titelbild %}
+  <figure class="eintrag__titelbild">{% include foto.html src=page.titelbild alt=page.title %}</figure>
+  {% endif %}
+
+  <div class="fliesstext">
+    {{ content }}
+  </div>
+
+  {% if page.bilder %}
+  <section class="abschnitt">
+    {% include galerie.html bilder=page.bilder %}
+  </section>
+  {% endif %}
+
+  <nav class="blaettern" aria-label="Weitere Einträge">
+    {% if page.previous %}<a class="blaettern__zurueck" href="{{ page.previous.url | relative_url }}">← {{ page.previous.title }}</a>{% endif %}
+    {% if page.next %}<a class="blaettern__weiter" href="{{ page.next.url | relative_url }}">{{ page.next.title }} →</a>{% endif %}
+  </nav>
+</article>

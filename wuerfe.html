@@ -1,0 +1,35 @@
+---
+layout: grund
+title: Würfe
+permalink: /wuerfe/
+beschreibung: "Alle Würfe unserer Havaneser-Hündin Hummel, von A bis Z."
+---
+{%- assign wuerfe = site.wuerfe | sort: "buchstabe" | reverse -%}
+<div class="rahmen">
+  <header class="seitenkopf">
+    <p class="etikett">Unsere Würfe</p>
+    <h1>Von A bis Z</h1>
+    <p class="vorspann">Jeder Wurf bekommt einen eigenen Buchstaben, und alle Welpen eines Wurfs tragen Namen mit diesem Anfangsbuchstaben. Hier finden Sie alle Würfe, vom ersten bis zum neuesten.</p>
+  </header>
+
+  {% include alphabet.html %}
+
+  <ol class="wurfliste">
+    {% for w in wuerfe %}
+    <li>
+      <a class="wurfkarte" href="{{ w.url | relative_url }}">
+        <span class="wurfkarte__buchstabe" aria-hidden="true">{{ w.buchstabe }}</span>
+        <span class="wurfkarte__text">
+          <span class="wurfkarte__titel">{{ w.buchstabe }}-Wurf</span>
+          <span class="wurfkarte__eltern">{{ w.mutter | default: "Hummel" }} &times; {{ w.vater.name | default: "Rüde noch offen" }}</span>
+          <span class="wurfkarte__datum">
+            {% if w.geburt %}geboren am {% include datum.html d=w.geburt %}{% elsif w.erwartet %}erwartet: {{ w.erwartet }}{% endif %}
+            {% if w.welpen.size > 0 %} · {{ w.welpen.size }} Welpen{% endif %}
+          </span>
+        </span>
+        {% include status.html s=w.status %}
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+</div>

@@ -1,0 +1,26 @@
+<footer class="fuss">
+  <div class="fuss__innen">
+    <div class="fuss__marke">
+      <p class="fuss__titel">{{ site.title }}</p>
+      <p>Havaneser aus {{ site.ort }}. Unsere Welpen wachsen bei uns im Haus auf, mitten im Familienalltag.</p>
+      {% if site.verein and site.verein != "" %}<p class="fuss__klein">{{ site.verein }}</p>{% endif %}
+    </div>
+    <div>
+      <p class="etikett">Kontakt</p>
+      <p>{{ site.inhaber }}<br>
+        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+        {% if site.telefon and site.telefon != "" %}<br><a href="tel:{{ site.telefon | remove: ' ' }}">{{ site.telefon }}</a>{% endif %}
+      </p>
+    </div>
+    <div>
+      <p class="etikett">Seiten</p>
+      <ul class="fuss__liste">
+        {% for punkt in site.data.navigation %}<li><a href="{{ punkt.url | relative_url }}">{{ punkt.titel }}</a></li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="fuss__unten">
+    <span>© {{ site.time | date: "%Y" }} {{ site.inhaber }}</span>
+    <span><a href="{{ '/impressum/' | relative_url }}">Impressum</a> · <a href="{{ '/datenschutz/' | relative_url }}">Datenschutz</a></span>
+  </div>
+</footer>

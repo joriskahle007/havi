@@ -1,0 +1,22 @@
+{%- comment -%}
+  Bildergalerie mit Großansicht.
+  {% include galerie.html bilder=page.bilder %}
+  Jedes Bild:  - datei: /assets/bilder/....jpg
+                 text: "Bildunterschrift"
+{%- endcomment -%}
+{%- if include.bilder and include.bilder.size > 0 -%}
+<div class="galerie{% if include.bilder.size == 1 %} galerie--einzeln{% endif %}">
+  {%- for bild in include.bilder %}
+  <figure class="galerie__bild">
+    {%- if bild.datei and bild.datei != "" %}
+    <a href="{{ bild.datei | relative_url }}" data-gross data-text="{{ bild.text | escape }}">
+      {% include foto.html src=bild.datei alt=bild.text %}
+    </a>
+    {%- else %}
+    {% include foto.html %}
+    {%- endif %}
+    {%- if bild.text %}<figcaption>{{ bild.text }}</figcaption>{% endif %}
+  </figure>
+  {%- endfor %}
+</div>
+{%- endif -%}

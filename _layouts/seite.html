@@ -1,0 +1,13 @@
+---
+layout: grund
+---
+<article class="rahmen seite">
+  <header class="seitenkopf">
+    {% if page.etikett %}<p class="etikett">{{ page.etikett }}</p>{% endif %}
+    <h1>{{ page.title }}</h1>
+    {% if page.einleitung %}<p class="vorspann">{{ page.einleitung }}</p>{% endif %}
+  </header>
+  <div class="fliesstext">
+    {{ content }}
+  </div>
+</article>

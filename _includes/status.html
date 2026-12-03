@@ -1,0 +1,10 @@
+{%- case include.s -%}
+{%- when "geplant" -%}<span class="status status--geplant">In Planung</span>
+{%- when "erwartet" -%}<span class="status status--erwartet">Welpen erwartet</span>
+{%- when "geboren" -%}<span class="status status--geboren">Die Welpen sind da</span>
+{%- when "abgeschlossen" -%}<span class="status status--fertig">Alle ausgezogen</span>
+{%- when "verfuegbar" -%}<span class="status status--frei">Sucht ein Zuhause</span>
+{%- when "reserviert" -%}<span class="status status--reserviert">Reserviert</span>
+{%- when "vergeben" -%}<span class="status status--vergeben">Hat ein Zuhause</span>
+{%- when "bleibt" -%}<span class="status status--bleibt">Bleibt bei uns</span>
+{%- endcase -%}

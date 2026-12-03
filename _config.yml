@@ -1,0 +1,51 @@
+# ------------------------------------------------------------
+#  Grundeinstellungen – hier die eigenen Daten eintragen
+# ------------------------------------------------------------
+title: "Hummels Havaneser"
+untertitel: "Kleine Havaneser-Familienzucht"
+description: "Die Geschichte unserer Havaneser-Hündin Hummel und ihrer Würfe – mit Tagebuch und Fotos."
+
+# Kontakt (erscheint im Footer und auf der Kontaktseite)
+inhaber: "Vorname Nachname"          # TODO
+ort: "Musterstadt"                    # TODO
+email: "kontakt@example.de"           # TODO
+telefon: "0123 456789"                # TODO, oder leer lassen: ""
+verein: "Mitglied im ……"              # TODO, z. B. Zuchtverein / VDH – oder leer lassen
+seit: 2026
+
+# GitHub Pages:
+#  - Repository heißt  <benutzername>.github.io   ->  baseurl: ""
+#  - Repository heißt z. B. "havi"                ->  baseurl: "/havi"
+url: ""
+baseurl: "/havi"   # sobald die eigene Domain verknüpft ist: baseurl: ""
+
+# ------------------------------------------------------------
+#  Technik – normalerweise nichts ändern
+# ------------------------------------------------------------
+lang: de
+timezone: Europe/Berlin
+markdown: kramdown
+kramdown:
+  input: GFM
+  smart_quotes: ["sbquo", "lsquo", "bdquo", "ldquo"]
+
+permalink: /tagebuch/:year/:month/:day/:title/
+
+collections:
+  wuerfe:
+    output: true
+    permalink: /wuerfe/:name/
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: eintrag }
+  - scope: { path: "", type: wuerfe }
+    values: { layout: wurf }
+  - scope: { path: "" }
+    values: { layout: seite }
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

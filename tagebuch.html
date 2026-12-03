@@ -1,0 +1,25 @@
+---
+layout: grund
+title: Tagebuch
+permalink: /tagebuch/
+beschreibung: "Unser Zuchttagebuch: Neuigkeiten von Hummel und ihren Welpen."
+---
+{%- assign wuerfe = site.wuerfe | sort: "buchstabe" -%}
+<div class="rahmen">
+  <header class="seitenkopf">
+    <p class="etikett">Zuchttagebuch</p>
+    <h1>Tagebuch</h1>
+    <p class="vorspann">Was bei uns passiert, Woche für Woche: von Hummels Alltag bis zum ersten Ausflug der Welpen in den Garten.</p>
+  </header>
+
+  {% if wuerfe.size > 0 %}
+  <div class="filter" role="group" aria-label="Einträge filtern">
+    <button type="button" data-filter="alle" aria-pressed="true">Alle</button>
+    <button type="button" data-filter="hummel" aria-pressed="false">Hummel</button>
+    {% for w in wuerfe %}<button type="button" data-filter="{{ w.buchstabe }}" aria-pressed="false">{{ w.buchstabe }}-Wurf</button>{% endfor %}
+  </div>
+  {% endif %}
+
+  {% include eintragsliste.html eintraege=site.posts %}
+  <p class="hinweis filter__leer" hidden>Zu dieser Auswahl gibt es noch keine Einträge.</p>
+</div>

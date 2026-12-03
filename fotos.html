@@ -1,0 +1,28 @@
+---
+layout: grund
+title: Fotos
+permalink: /fotos/
+beschreibung: "Alle Fotos von Hummel und ihren Welpen."
+---
+<div class="rahmen">
+  <header class="seitenkopf">
+    <p class="etikett">Fotoalbum</p>
+    <h1>Fotos</h1>
+    <p class="vorspann">Alle Bilder aus dem Tagebuch an einem Ort, die neuesten zuerst. Ein Klick vergrößert das Foto.</p>
+  </header>
+
+  {% assign gefunden = false %}
+  {% for e in site.posts %}
+    {% if e.bilder.size > 0 %}
+    {% assign gefunden = true %}
+    <section class="album">
+      <h2 class="album__titel">
+        <a href="{{ e.url | relative_url }}">{{ e.title }}</a>
+        <span class="etikett">{% include datum.html d=e.date kurz=true %}{% if e.wurf %} · {{ e.wurf }}-Wurf{% endif %}</span>
+      </h2>
+      {% include galerie.html bilder=e.bilder %}
+    </section>
+    {% endif %}
+  {% endfor %}
+  {% unless gefunden %}<p class="hinweis">Die ersten Fotos folgen bald.</p>{% endunless %}
+</div>
