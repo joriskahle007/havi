@@ -60,10 +60,12 @@
       var knopf = e.target.closest("button[data-filter]");
       if (!knopf) return;
       var wert = knopf.dataset.filter;
+      var wurf = knopf.dataset.wurf;
       filter.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b === knopf ? "true" : "false"); });
       var sichtbar = 0;
       eintraege.forEach(function (li) {
-        var an = wert === "alle" || (li.dataset.filter || "").indexOf("|" + wert + "|") !== -1;
+        var daten = li.dataset.filter || "";
+        var an = wert === "alle" || daten.indexOf("|" + wert + "|") !== -1 || (wurf && daten.indexOf("|" + wurf + "|") !== -1);
         li.hidden = !an;
         if (an) sichtbar++;
       });

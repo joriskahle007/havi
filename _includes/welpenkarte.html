@@ -8,8 +8,9 @@
       <p class="welpe__daten">{{ wk.geschlecht }}{% if wk.farbe and wk.farbe != "" %} · {{ wk.farbe }}{% endif %}{% if wk.halsband and wk.halsband != "" %} · Halsband {{ wk.halsband }}{% endif %}</p>
       {% if wk.kurz and wk.kurz != "" %}<p class="welpe__kurz">{{ wk.kurz }}</p>{% endif %}
       {% include status.html s=wk.status %}
+      {% if wk.zuhause and wk.zuhause != "" %}<p class="welpe__zuhause">{{ wk.zuhause }}</p>{% endif %}
       {%- assign wk_letzte = nil -%}
-      {%- for p in site.posts -%}{%- if p.welpen contains wk.name -%}{%- assign wk_letzte = p -%}{%- break -%}{%- endif -%}{%- endfor -%}
+      {%- for p in site.posts -%}{%- if p.welpen contains wk.name or p.wurf == wk.wurf -%}{%- assign wk_letzte = p -%}{%- break -%}{%- endif -%}{%- endfor -%}
       {%- if wk_letzte %}
       <p class="welpe__neu">Letzter Tagebucheintrag: {% include datum.html d=wk_letzte.date kurz=true %}</p>
       {%- endif %}

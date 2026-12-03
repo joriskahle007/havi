@@ -9,16 +9,17 @@ beschreibung: "Das Tagebuch unserer Welpen und von Hummel – mit Fotos von Woch
   <header class="seitenkopf">
     <p class="etikett">Zuchttagebuch</p>
     <h1>Tagebuch</h1>
-    <p class="vorspann">Jeder Welpe hat sein eigenes Tagebuch. Hier sehen Sie alle Einträge auf einen Blick. Mit einem Klick auf einen Namen sehen Sie nur die Einträge zu diesem Welpen.</p>
+    <p class="vorspann">Jeder Wurf und jeder Welpe hat sein eigenes Tagebuch. Hier sehen Sie alle Einträge auf einen Blick. Mit einem Klick auf einen Wurf oder einen Namen sehen Sie nur die passenden Einträge.</p>
   </header>
 
   <div class="filter" role="group" aria-label="Einträge nach Welpe filtern">
     <button type="button" data-filter="alle" aria-pressed="true">Alle</button>
     <button type="button" data-filter="hummel" aria-pressed="false">Hummel</button>
     {%- for w in wuerfe -%}
-      {%- assign wurfwelpen = site.welpen | where: "wurf", w.buchstabe | sort: "name" -%}
+      {%- assign wurfwelpen = site.welpen | where: "wurf", w.buchstabe | sort: "name" %}
+    <button type="button" data-filter="wurf-{{ w.buchstabe }}" aria-pressed="false">{{ w.buchstabe }}-Wurf</button>
       {%- for welpe in wurfwelpen %}
-    <button type="button" data-filter="{{ welpe.name | escape }}" aria-pressed="false">{% if welpe.halsband and welpe.halsband != "" %}{% include halsband.html farbe=welpe.halsband %}{% endif %}{{ welpe.name }}</button>
+    <button type="button" data-filter="{{ welpe.name | escape }}" data-wurf="wurf-{{ w.buchstabe }}" aria-pressed="false">{% if welpe.halsband and welpe.halsband != "" %}{% include halsband.html farbe=welpe.halsband %}{% endif %}{{ welpe.name }}</button>
       {%- endfor -%}
     {%- endfor %}
   </div>

@@ -1,0 +1,69 @@
+---
+layout: grund
+---
+{%- assign ehemalige = site.welpen | where: "status", "vergeben" -%}
+<article class="rahmen zucht">
+  <header class="seitenkopf">
+    <p class="etikett">{{ site.title }}</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.einleitung and page.einleitung != "" %}<p class="vorspann">{{ page.einleitung }}</p>{% endif %}
+  </header>
+
+  <div class="zucht__raster">
+    <div>
+      <h2>So wachsen unsere Welpen auf</h2>
+      <div class="fliesstext initial">
+        {{ content }}
+      </div>
+    </div>
+
+    <aside class="zucht__seite">
+      {% if page.verein and page.verein != "" %}
+      <section class="kasten">
+        <h2 class="etikett">Zuchtverein</h2>
+        <p class="zucht__verein">{{ page.verein }}</p>
+      </section>
+      {% endif %}
+
+      {% if page.untersuchungen.size > 0 %}
+      <section class="kasten">
+        <h2 class="etikett">Gesundheit der Elterntiere</h2>
+        <ul class="haken">
+          {% for u in page.untersuchungen %}<li>{{ u }}</li>{% endfor %}
+        </ul>
+        <p class="zucht__klein">Befunde und Ahnentafeln zeigen wir Ihnen gern bei einem Besuch.</p>
+      </section>
+      {% endif %}
+    </aside>
+  </div>
+
+  {% if page.mitgabe.size > 0 %}
+  <section class="abschnitt mitgabe">
+    <div class="mitgabe__kopf">
+      <h2>Das bekommt Ihr Welpe mit</h2>
+      {% if page.abgabealter and page.abgabealter != "" %}<p class="vorspann">Unsere Welpen ziehen {{ page.abgabealter }} aus.</p>{% endif %}
+    </div>
+    <ul class="haken haken--gross">
+      {% for m in page.mitgabe %}<li>{{ m }}</li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <section class="abschnitt zucht__weiter">
+    <div class="notiz">
+      <p class="etikett">Kennenlernen</p>
+      <div class="zweispaltig">
+        <div>
+          <h2>Besuchen Sie uns</h2>
+          <p>Der beste Weg, uns und Hummel kennenzulernen, ist ein Besuch. Rufen Sie an oder schreiben Sie uns, dann finden wir einen Termin.</p>
+          <a class="knopf" href="{{ '/kontakt/' | relative_url }}">Kontakt aufnehmen</a>
+        </div>
+        <div>
+          <h2>Wo unsere Welpen heute leben</h2>
+          <p>{% if ehemalige.size > 0 %}{{ ehemalige.size }} {% if ehemalige.size == 1 %}Welpe hat{% else %}Welpen haben{% endif %} bei uns schon ein Zuhause gefunden. Ihre Tagebücher gehen weiter.{% else %}Sobald unsere ersten Welpen ausgezogen sind, erzählen wir hier, wie es ihnen geht.{% endif %}</p>
+          <a class="textlink" href="{{ '/ehemalige/' | relative_url }}">Zu unseren Ehemaligen →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</article>

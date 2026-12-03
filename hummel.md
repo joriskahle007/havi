@@ -2,20 +2,24 @@
 layout: hund
 title: Hummel
 permalink: /hummel/
-zuchtname: "Zuchtname: ……"
+zuchtname: ""   # Zuchtname laut Ahnentafel eintragen, vermutlich "Inken vom Flammberg"
 steckbrief:
   - label: Rufname
     wert: Hummel
   - label: Geboren
-    wert: TT.MM.JJJJ
+    wert: 01.05.2023
+  - label: Wurf
+    wert: I-Wurf, eine von 7 Welpen
+  - label: Eltern
+    wert: Ginger vom Flammberg × Guaccomo little Dogs of Dreams
   - label: Farbe
     wert: ……
   - label: Größe
     wert: … cm
   - label: Gewicht
     wert: … kg
-  - label: Züchter
-    wert: ……
+  - label: Züchterin
+    wert: <a href="https://havis-vom-flammberg.jimdofree.com/">Havis vom Flammberg</a>, Arnsberg
   - label: Bei uns seit
     wert: ……
 gesundheit:
@@ -30,10 +34,12 @@ gesundheit:
   - label: Zuchtzulassung
     wert: folgt
 chronik:
-  - wann: 20..
+  - wann: 01.05.2023
     titel: Geboren
-    text: Hummel kommt als eine von … Welpen zur Welt.
-  - wann: 20..
+    text: >-
+      Hummel kommt im I-Wurf der Havis vom Flammberg in Arnsberg zur Welt, als
+      eine von sieben Welpen. Im Wurf heißt sie noch Inken.
+  - wann: "2023"
     titel: Einzug bei uns
     text: >-
       Mit gut acht Wochen zieht sie bei uns ein – und hat das Haus sofort im

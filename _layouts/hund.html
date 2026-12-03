@@ -6,7 +6,7 @@ layout: grund
     <div class="hund__titel">
       <p class="etikett">Unsere Hündin</p>
       <h1>{{ page.title }}</h1>
-      {% if page.zuchtname %}<p class="hund__zuchtname">{{ page.zuchtname }}</p>{% endif %}
+      {% if page.zuchtname and page.zuchtname != "" %}<p class="hund__zuchtname">{{ page.zuchtname }}</p>{% endif %}
       {% if page.einleitung %}<p class="vorspann">{{ page.einleitung }}</p>{% endif %}
     </div>
     <figure class="abzug abzug--rechts">

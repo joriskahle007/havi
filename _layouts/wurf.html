@@ -10,7 +10,7 @@ layout: grund
 {%- capture wurf_urls -%}
   {%- for p in site.posts -%}
     {%- assign treffer = false -%}
-    {%- if p.wurf == page.buchstabe -%}{%- unless p.welpen.size > 0 -%}{%- assign treffer = true -%}{%- endunless -%}{%- endif -%}
+    {%- if p.wurf == page.buchstabe -%}{%- assign treffer = true -%}{%- endif -%}
     {%- if treffer -%}|{{ p.url }}|{%- endif -%}
   {%- endfor -%}
 {%- endcapture -%}
@@ -73,7 +73,7 @@ layout: grund
   <section class="abschnitt">
     <h2>Die Welpen</h2>
     {% if welpen.size > 0 %}
-    <p class="welpen__hinweis">Jeder Welpe hat sein eigenes Tagebuch mit Fotos. Einfach anklicken.</p>
+    <p class="welpen__hinweis">Jeder Welpe hat zusätzlich sein eigenes Tagebuch mit Fotos. Einfach anklicken.</p>
     <ul class="welpen">
       {% for w in welpen %}{% include welpenkarte.html welpe=w %}{% endfor %}
     </ul>
@@ -89,12 +89,15 @@ layout: grund
   </section>
   {% endif %}
 
-  {% if wurf_urls != "" %}
   <section class="abschnitt">
-    <h2>Allgemeines zum {{ page.buchstabe }}-Wurf</h2>
-    {% include eintragsliste.html eintraege=site.posts nur=wurf_urls %}
+    <h2>Wurftagebuch</h2>
+    {% if wurf_urls != "" %}
+    {% include zeitleiste.html nur=wurf_urls geburt=page.geburt %}
+    {% else %}
+    <p class="hinweis">Hier erzählen wir, wie es dem ganzen Wurf geht, besonders in den ersten Wochen, wenn alle noch zusammen in der Wurfkiste liegen.</p>
+    {% endif %}
+    {% if welpen.size > 0 %}<p class="welpen__hinweis">Was die einzelnen Welpen erleben, steht im Tagebuch des jeweiligen Welpen.</p>{% endif %}
   </section>
-  {% endif %}
 
   {% if alle.size > 1 %}
   <nav class="blaettern" aria-label="Weitere Würfe">

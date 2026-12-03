@@ -25,14 +25,20 @@ content:
       label: Neuer Tagebucheintrag
     view:
       primary: title
-      fields: [title, welpen, date]
+      fields: [title, wurf, welpen, date]
       default:
         sort: date
         order: desc
     fields:
+      - name: wurf
+        label: Für den ganzen Wurf?
+        description: "Für Einträge über alle Welpen zusammen, besonders in den ersten Wochen. Erscheint im Wurftagebuch und bei jedem Welpen dieses Wurfs."
+        type: select
+        options:
+          values: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"]
       - name: welpen
-        label: Für welchen Welpen?
-        description: "Der Eintrag erscheint im Tagebuch dieses Welpen. Bei Fotos mit mehreren Welpen einfach mehrere auswählen. Leer lassen, wenn es um Hummel geht."
+        label: Oder für einzelne Welpen?
+        description: "Für Einträge über bestimmte Welpen. Für Einträge über Hummel beide Felder leer lassen."
         type: reference
         options:
           collection: welpen
@@ -114,6 +120,10 @@ content:
       - name: farbe
         label: Fellfarbe
         type: string
+      - name: zuhause
+        label: Neues Zuhause
+        description: "Optional, sobald er ausgezogen ist, z. B. „lebt jetzt mit Familie M. in Soest“. Bitte keine vollständigen Namen oder Adressen."
+        type: string
       - name: body
         label: Über den Welpen
         type: rich-text
@@ -193,3 +203,34 @@ content:
         type: image
         options:
           multiple: true
+
+  # ------------------------------------------------------------------
+  - name: zucht
+    label: Unsere Zucht
+    icon: home-01
+    type: file
+    path: zucht.md
+    fields:
+      - name: einleitung
+        label: Einleitung
+        type: text
+      - name: verein
+        label: Zuchtverein
+        type: string
+      - name: untersuchungen
+        label: Gesundheitsuntersuchungen
+        description: "Eine Untersuchung pro Zeile."
+        type: string
+        list: true
+      - name: abgabealter
+        label: Abgabealter
+        description: "Wird zu: „Unsere Welpen ziehen … aus.“ Zum Beispiel: frühestens mit 9 Wochen"
+        type: string
+      - name: mitgabe
+        label: Das bekommt der Welpe mit
+        description: "Ein Punkt pro Zeile."
+        type: string
+        list: true
+      - name: body
+        label: So wachsen unsere Welpen auf
+        type: rich-text

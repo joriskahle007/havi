@@ -20,13 +20,15 @@ Erreichbar unter: https://havis-aufderhaar.de
 
 Inhalte lassen sich bequem im Browser pflegen, auch am Handy: **https://havis-aufderhaar.de/admin** (leitet weiter zu Pages CMS).
 
-Dort gibt es nur drei Bereiche:
+Dort gibt es diese Bereiche:
 
 | Bereich | Wofür |
 |---|---|
-| **Neuigkeiten** | Das Wichtigste: Überschrift, Datum, Text und Fotos. Wählt man Welpen aus, erscheint die Neuigkeit auch auf deren Seite. |
+| **Tagebuch** | Das Wichtigste: Überschrift, Datum, Text und Fotos. „Für den ganzen Wurf?“ → Wurftagebuch und bei allen Welpen des Wurfs. „Oder für einzelne Welpen?“ → nur bei diesen Welpen. Beides leer → Hummel. |
 | **Welpen** | Jeden Welpen einmal anlegen: Name, Wurf, Geschlecht, Foto … |
 | **Würfe** | Einmal pro Wurf: Buchstabe, Status, Vater, Geburtstag |
+| **Hummel** | Foto, Text, Fotoalbum |
+| **Unsere Zucht** | Verein, Untersuchungen, Abgabealter, was der Welpe mitbekommt, Aufzucht |
 
 Nach dem Speichern ist die Änderung nach etwa einer Minute auf der Seite.
 

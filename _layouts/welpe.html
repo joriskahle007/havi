@@ -14,6 +14,7 @@ layout: grund
       </p>
       <h1 class="welpenseite__name">{% if page.halsband and page.halsband != "" %}{% include halsband.html farbe=page.halsband %}{% endif %}{{ page.name }}</h1>
       {% include status.html s=page.status %}
+      {% if page.zuhause and page.zuhause != "" %}<p class="welpe__zuhause">{{ page.zuhause }}</p>{% endif %}
       {% if page.kurz and page.kurz != "" %}<p class="vorspann">{{ page.kurz }}</p>{% endif %}
     </div>
     <figure class="abzug abzug--rechts">
@@ -57,30 +58,19 @@ layout: grund
   </section>
   {% endif %}
 
+  {%- capture tagebuch_urls -%}
+    {%- for n in site.posts -%}
+      {%- if n.welpen contains page.name or n.wurf == page.wurf -%}|{{ n.url }}|{%- endif -%}
+    {%- endfor -%}
+  {%- endcapture %}
   <section class="abschnitt">
     <h2>Tagebuch von {{ page.name }}</h2>
-    {%- assign gefunden = false -%}
-    <ol class="neuigkeiten">
-      {%- for n in site.posts -%}
-      {%- if n.welpen contains page.name -%}
-      {%- assign gefunden = true %}
-      <li class="neuigkeit">
-        <div class="neuigkeit__wann">
-          <time datetime="{{ n.date | date: '%Y-%m-%d' }}">{% include datum.html d=n.date kurz=true %}</time>
-          {% if hat_geburt %}<span>{% include lebensalter.html geburt=wurf.geburt datum=n.date %}</span>{% endif %}
-        </div>
-        <div class="neuigkeit__inhalt">
-          <h3><a href="{{ n.url | relative_url }}">{{ n.title }}</a></h3>
-          <div class="fliesstext">{{ n.content | markdownify }}</div>
-          {% include galerie.html bilder=n.bilder %}
-        </div>
-      </li>
-      {%- endif -%}
-      {%- endfor %}
-    </ol>
-    {% unless gefunden %}
+    {% if tagebuch_urls != "" %}
+    <p class="welpen__hinweis">Mit allen Einträgen zum ganzen {{ page.wurf }}-Wurf, solange die Welpen noch zusammen sind.</p>
+    {% include zeitleiste.html nur=tagebuch_urls geburt=wurf.geburt %}
+    {% else %}
     <p class="hinweis">Das Tagebuch von {{ page.name }} beginnt bald. Hier erzählen wir, wie es {{ page.name }} geht, mit Fotos von Woche zu Woche.</p>
-    {% endunless %}
+    {% endif %}
   </section>
 
   {% if geschwister.size > 1 %}

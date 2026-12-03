@@ -28,6 +28,9 @@ beschreibung: "Alle Welpen von Hummel – mit Fotos und Neuigkeiten, von der Wur
     </section>
     {% endif %}
   {% endfor %}
+  {% if gefunden %}
+  <p><a class="textlink" href="{{ '/ehemalige/' | relative_url }}">Wo unsere Welpen heute leben →</a></p>
+  {% endif %}
   {% unless gefunden %}
   <p class="hinweis">Noch sind keine Welpen da. Sobald der erste Wurf geboren ist, stellen wir hier jeden Welpen einzeln vor. Wie es um den nächsten Wurf steht, lesen Sie bei den <a href="{{ '/wuerfe/' | relative_url }}">Würfen</a>.</p>
   {% endunless %}

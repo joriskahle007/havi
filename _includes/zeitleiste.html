@@ -1,0 +1,29 @@
+{%- comment -%}
+  Tagebuch als Zeitleiste (neueste zuerst) mit Text und Fotos.
+  {% include zeitleiste.html nur=urls geburt=wurf.geburt %}
+  nur:    Text mit |url|-Einträgen der anzuzeigenden Tagebucheinträge
+  geburt: Geburtstag für die Altersangabe (optional)
+{%- endcomment -%}
+<ol class="neuigkeiten">
+  {%- for n in site.posts -%}
+  {%- capture z_key -%}|{{ n.url }}|{%- endcapture -%}
+  {%- unless include.nur contains z_key -%}{%- continue -%}{%- endunless %}
+  <li class="neuigkeit">
+    <div class="neuigkeit__wann">
+      <time datetime="{{ n.date | date: '%Y-%m-%d' }}">{% include datum.html d=n.date kurz=true %}</time>
+      {%- capture z_alter -%}{% include lebensalter.html geburt=include.geburt datum=n.date %}{%- endcapture -%}
+      {%- if z_alter != "" %}<span>{{ z_alter }}</span>{% endif %}
+      <span class="neuigkeit__wer">
+        {%- if n.welpen.size > 0 -%}{{ n.welpen | join: ", " }}
+        {%- elsif n.wurf and n.wurf != "" -%}Ganzer Wurf
+        {%- endif -%}
+      </span>
+    </div>
+    <div class="neuigkeit__inhalt">
+      <h3><a href="{{ n.url | relative_url }}">{{ n.title }}</a></h3>
+      <div class="fliesstext">{{ n.content | markdownify }}</div>
+      {% include galerie.html bilder=n.bilder %}
+    </div>
+  </li>
+  {%- endfor %}
+</ol>
