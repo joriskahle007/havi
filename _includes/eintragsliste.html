@@ -3,14 +3,15 @@
 {%- endcomment -%}
 <ol class="liste">
   {%- for e in include.eintraege %}
-  <li class="liste__eintrag" data-wurf="{{ e.wurf | default: 'hummel' }}">
+  {%- assign e_wurf = e.wurf | default: "" %}
+  <li class="liste__eintrag" data-wurf="{% if e_wurf != "" %}{{ e_wurf }}{% else %}hummel{% endif %}">
     <a href="{{ e.url | relative_url }}">
       <time class="liste__datum" datetime="{{ e.date | date: '%Y-%m-%d' }}">{% include datum.html d=e.date kurz=true %}</time>
       <span class="liste__text">
         <span class="liste__titel">{{ e.title }}</span>
         <span class="liste__auszug">{{ e.beschreibung | default: e.excerpt | strip_html | normalize_whitespace | truncatewords: 26 }}</span>
       </span>
-      <span class="liste__meta">{% if e.wurf %}{{ e.wurf }}-Wurf{% else %}Hummel{% endif %}{% if e.bilder.size > 0 %} · {{ e.bilder.size }} Foto{% if e.bilder.size > 1 %}s{% endif %}{% endif %}</span>
+      <span class="liste__meta">{% if e_wurf != "" %}{{ e_wurf }}-Wurf{% else %}Hummel{% endif %}{% if e.bilder.size > 0 %} · {{ e.bilder.size }} Foto{% if e.bilder.size > 1 %}s{% endif %}{% endif %}</span>
     </a>
   </li>
   {%- endfor %}

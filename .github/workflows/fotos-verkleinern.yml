@@ -1,0 +1,50 @@
+# Verkleinert hochgeladene Fotos automatisch auf max. 1800 px und entfernt
+# Metadaten (EXIF, inkl. GPS-Standort). Läuft bei jedem Upload in assets/bilder.
+name: Fotos verkleinern
+
+on:
+  push:
+    branches: [main]
+    paths: ["assets/bilder/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fotos-verkleinern
+  cancel-in-progress: false
+
+jobs:
+  verkleinern:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ImageMagick installieren
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+
+      - name: Große Fotos verkleinern
+        run: |
+          find assets/bilder -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) -print0 |
+          while IFS= read -r -d '' f; do
+            read -r w h < <(identify -format '%w %h\n' "${f}[0]" 2>/dev/null | head -n1) || continue
+            exif=$(identify -format '%[EXIF:*]' "${f}[0]" 2>/dev/null | head -c 1)
+            if [ "${w:-0}" -gt 1800 ] || [ "${h:-0}" -gt 1800 ] || [ -n "$exif" ]; then
+              echo "Bearbeite $f (${w}x${h})"
+              mogrify -auto-orient -resize '1800x1800>' -strip -quality 82 "$f"
+            fi
+          done
+
+      - name: Änderungen speichern
+        run: |
+          if [ -n "$(git status --porcelain assets/bilder)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/bilder
+            git commit -m "Fotos automatisch verkleinert"
+            git pull --rebase
+            git push
+          else
+            echo "Nichts zu tun."
+          fi

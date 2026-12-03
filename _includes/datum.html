@@ -2,7 +2,7 @@
   Deutsches Datum. Aufruf: {% include datum.html d=page.date %}
   Optional: kurz=true  ->  "3. Dez. 2026"
 {%- endcomment -%}
-{%- if include.d -%}
+{%- if include.d and include.d != "" -%}
 {%- if include.kurz -%}
 {%- assign monate = "Jan.,Feb.,März,Apr.,Mai,Juni,Juli,Aug.,Sept.,Okt.,Nov.,Dez." | split: "," -%}
 {%- else -%}

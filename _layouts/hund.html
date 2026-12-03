@@ -59,7 +59,7 @@ layout: grund
     </div>
   </div>
 
-  {% if page.bilder %}
+  {% if page.bilder.size > 0 %}
   <section class="abschnitt">
     <h2>Fotoalbum</h2>
     {% include galerie.html bilder=page.bilder %}

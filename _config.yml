@@ -35,12 +35,17 @@ collections:
   wuerfe:
     output: true
     permalink: /wuerfe/:name/
+  welpen:
+    output: true
+    permalink: /welpen/:name/
 
 defaults:
   - scope: { path: "", type: posts }
     values: { layout: eintrag }
   - scope: { path: "", type: wuerfe }
     values: { layout: wurf }
+  - scope: { path: "", type: welpen }
+    values: { layout: welpe }
   - scope: { path: "" }
     values: { layout: seite }
 

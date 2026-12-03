@@ -1,0 +1,311 @@
+# Konfiguration für den Verwaltungsbereich (Pages CMS – https://pagescms.org)
+# Legt fest, welche Inhalte im Browser bearbeitet werden können.
+
+media:
+  - name: bilder
+    label: Fotos
+    input: assets/bilder
+    output: /assets/bilder
+    extensions: [jpg, jpeg, png, webp, gif]
+
+content:
+  # ---------------------------------------------------------- Welpen
+  - name: welpen
+    label: Welpen
+    icon: dog
+    type: collection
+    path: _welpen
+    filename: "{wurf}-{name}.md"
+    create:
+      label: Neuer Welpe
+    view:
+      primary: name
+      fields: [name, wurf, status]
+      default:
+        sort: wurf
+        order: desc
+    fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+        description: "Der Rufname, z. B. Amy. Er sollte mit dem Wurfbuchstaben beginnen."
+      - name: wurf
+        label: Wurf
+        type: select
+        required: true
+        options:
+          values: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"]
+      - name: geschlecht
+        label: Geschlecht
+        type: select
+        required: true
+        options:
+          values: ["Hündin", "Rüde"]
+      - name: status
+        label: Status
+        type: select
+        default: verfuegbar
+        options:
+          values:
+            - { value: verfuegbar, label: "Sucht ein Zuhause" }
+            - { value: reserviert, label: "Reserviert" }
+            - { value: vergeben, label: "Hat ein Zuhause" }
+            - { value: bleibt, label: "Bleibt bei uns" }
+      - name: farbe
+        label: Fellfarbe
+        type: string
+      - name: halsband
+        label: Halsbandfarbe
+        type: select
+        options:
+          values: [rot, blau, hellblau, grün, hellgrün, gelb, orange, lila, rosa, türkis, braun, schwarz, weiß, grau]
+      - name: geburtsgewicht
+        label: Geburtsgewicht (Gramm)
+        type: number
+      - name: foto
+        label: Porträtfoto
+        type: image
+        description: "Das Hauptfoto des Welpen. Kann jederzeit gegen ein neueres ausgetauscht werden."
+      - name: kurz
+        label: Kurzbeschreibung
+        type: string
+        description: "Ein Satz, z. B. „Die Neugierigste von allen“. Erscheint auf der Übersicht."
+      - name: neuigkeiten
+        label: Neuigkeiten
+        description: "Hier regelmäßig neue Einträge mit Text und Fotos hinzufügen. Der neueste steht auf der Seite oben."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{datum} – {titel}"
+        fields:
+          - name: datum
+            label: Datum
+            type: date
+            options:
+              format: yyyy-MM-dd
+          - name: titel
+            label: Überschrift
+            type: string
+          - name: text
+            label: Text
+            type: text
+          - name: bilder
+            label: Fotos
+            type: image
+            options:
+              multiple: true
+      - name: gewichte
+        label: Gewicht
+        description: "Zum Beispiel einmal pro Woche wiegen und hier eintragen."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{datum}: {gramm} g"
+        fields:
+          - name: datum
+            label: Datum
+            type: date
+            options:
+              format: yyyy-MM-dd
+          - name: gramm
+            label: Gewicht in Gramm
+            type: number
+      - name: body
+        label: Geschichte
+        type: rich-text
+        description: "Wer ist dieser Welpe? Charakter, Eigenheiten, Lieblingsplatz …"
+
+  # ---------------------------------------------------------- Tagebuch
+  - name: tagebuch
+    label: Tagebuch
+    icon: notebook
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    create:
+      label: Neuer Eintrag
+    view:
+      fields: [title, date, wurf]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Überschrift
+        type: string
+        required: true
+      - name: date
+        label: Datum
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: wurf
+        label: Gehört zu Wurf
+        type: select
+        description: "Leer lassen, wenn es nur um Hummel geht."
+        options:
+          values: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"]
+      - name: beschreibung
+        label: Kurzbeschreibung
+        type: string
+        description: "Ein Satz für die Übersicht."
+      - name: titelbild
+        label: Großes Foto oben
+        type: image
+      - name: bilder
+        label: Fotos
+        type: image
+        options:
+          multiple: true
+      - name: body
+        label: Text
+        type: rich-text
+        options:
+          preserve:
+            - { start: "{{", end: "}}" }
+            - { start: "{%", end: "%}" }
+
+  # ---------------------------------------------------------- Würfe
+  - name: wuerfe
+    label: Würfe
+    icon: layers
+    type: collection
+    path: _wuerfe
+    filename: "{buchstabe}.md"
+    create:
+      label: Neuer Wurf
+    view:
+      primary: title
+      fields: [title, status]
+      default:
+        sort: buchstabe
+        order: desc
+    fields:
+      - name: buchstabe
+        label: Buchstabe
+        type: select
+        required: true
+        options:
+          values: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"]
+      - name: title
+        label: Titel
+        type: string
+        description: "z. B. B-Wurf"
+        required: true
+      - name: status
+        label: Status
+        type: select
+        default: geplant
+        options:
+          values:
+            - { value: geplant, label: "In Planung" }
+            - { value: erwartet, label: "Welpen erwartet" }
+            - { value: geboren, label: "Die Welpen sind da" }
+            - { value: abgeschlossen, label: "Alle ausgezogen" }
+      - name: einleitung
+        label: Kurzbeschreibung
+        type: text
+      - name: mutter
+        label: Mutter
+        type: string
+        default: Hummel
+      - name: mutter_foto
+        label: Foto der Mutter
+        type: image
+      - name: vater
+        label: Vater
+        type: object
+        fields:
+          - name: name
+            label: Name
+            type: string
+          - name: foto
+            label: Foto
+            type: image
+          - name: text
+            label: Kurzinfo
+            type: string
+            description: "Zuchtname, Farbe, Besitzer …"
+      - name: erwartet
+        label: Erwartet (Freitext)
+        type: string
+        description: "z. B. Ende März 2027"
+      - name: deckdatum
+        label: Deckdatum
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
+      - name: geburt
+        label: Geburtstag
+        type: date
+        default: ""
+        description: "Ab diesem Tag werden Lebenstage und -wochen automatisch berechnet."
+        options:
+          format: yyyy-MM-dd
+      - name: bilder
+        label: Fotos vom ganzen Wurf
+        type: image
+        options:
+          multiple: true
+      - name: body
+        label: Text
+        type: rich-text
+
+  # ---------------------------------------------------------- Hummel
+  - name: hummel
+    label: Hummel
+    icon: heart
+    type: file
+    path: hummel.md
+    fields:
+      - { name: layout, type: string, hidden: true, default: hund }
+      - { name: title, type: string, hidden: true, default: Hummel }
+      - { name: permalink, type: string, hidden: true, default: /hummel/ }
+      - name: zuchtname
+        label: Zuchtname (laut Ahnentafel)
+        type: string
+      - name: einleitung
+        label: Einleitung
+        type: text
+      - name: foto
+        label: Porträtfoto
+        type: image
+      - name: foto_text
+        label: Bildunterschrift zum Porträt
+        type: string
+      - name: steckbrief
+        label: Steckbrief
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Bezeichnung, type: string }
+          - { name: wert, label: Wert, type: string }
+      - name: gesundheit
+        label: Gesundheit & Zucht
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Untersuchung, type: string }
+          - { name: wert, label: Ergebnis, type: string }
+      - name: chronik
+        label: Chronik
+        type: object
+        list: true
+        fields:
+          - { name: wann, label: Wann, type: string }
+          - { name: titel, label: Was, type: string }
+          - { name: text, label: Beschreibung, type: text }
+      - name: bilder
+        label: Fotoalbum
+        type: object
+        list: true
+        fields:
+          - { name: datei, label: Foto, type: image }
+          - { name: text, label: Bildunterschrift, type: string }
+      - name: body
+        label: Hummels Geschichte
+        type: rich-text

@@ -2,6 +2,7 @@
 layout: grund
 ---
 {%- assign eintraege = site.posts | where: "wurf", page.buchstabe -%}
+{%- assign welpen = site.welpen | where: "wurf", page.buchstabe | sort: "name" -%}
 {%- assign alle = site.wuerfe | sort: "buchstabe" -%}
 <article class="rahmen wurf">
   <header class="wurf__kopf">
@@ -10,22 +11,22 @@ layout: grund
       <p class="etikett">Wurf {{ page.buchstabe }} · {{ page.mutter | default: "Hummel" }} &times; {{ page.vater.name | default: "Rüde noch offen" }}</p>
       <h1>Der {{ page.buchstabe }}-Wurf</h1>
       {% include status.html s=page.status %}
-      {% if page.einleitung %}<p class="vorspann">{{ page.einleitung }}</p>{% endif %}
+      {% if page.einleitung and page.einleitung != "" %}<p class="vorspann">{{ page.einleitung }}</p>{% endif %}
     </div>
   </header>
 
   <dl class="eckdaten">
     <div><dt>Mutter</dt><dd>{{ page.mutter | default: "Hummel" }}</dd></div>
     <div><dt>Vater</dt><dd>{{ page.vater.name | default: "noch offen" }}</dd></div>
-    {% if page.deckdatum %}<div><dt>Gedeckt</dt><dd>{% include datum.html d=page.deckdatum kurz=true %}</dd></div>{% endif %}
-    {% if page.geburt %}
+    {% if page.deckdatum and page.deckdatum != "" %}<div><dt>Gedeckt</dt><dd>{% include datum.html d=page.deckdatum kurz=true %}</dd></div>{% endif %}
+    {% if page.geburt and page.geburt != "" %}
     <div><dt>Geboren</dt><dd>{% include datum.html d=page.geburt kurz=true %}</dd></div>
-    {% elsif page.erwartet %}
+    {% elsif page.erwartet and page.erwartet != "" %}
     <div><dt>Erwartet</dt><dd>{{ page.erwartet }}</dd></div>
     {% endif %}
-    {% if page.welpen.size > 0 %}
-    {%- assign rueden = page.welpen | where: "geschlecht", "Rüde" | size -%}
-    {%- assign huendinnen = page.welpen | where: "geschlecht", "Hündin" | size -%}
+    {% if welpen.size > 0 %}
+    {%- assign rueden = welpen | where: "geschlecht", "Rüde" | size -%}
+    {%- assign huendinnen = welpen | where: "geschlecht", "Hündin" | size -%}
     <div><dt>Welpen</dt><dd>{{ huendinnen }} ♀ · {{ rueden }} ♂</dd></div>
     {% endif %}
   </dl>
@@ -34,7 +35,7 @@ layout: grund
     {{ content }}
   </div>
 
-  {% if page.vater %}
+  {% if page.vater.name and page.vater.name != "" %}
   <section class="abschnitt">
     <h2>Die Eltern</h2>
     <div class="eltern">
@@ -51,7 +52,7 @@ layout: grund
         <figcaption>
           <span class="etikett">Vater</span>
           <strong>{{ page.vater.name | default: "noch offen" }}</strong>
-          {% if page.vater.text %}<span>{{ page.vater.text }}</span>{% endif %}
+          {% if page.vater.text and page.vater.text != "" %}<span>{{ page.vater.text }}</span>{% endif %}
         </figcaption>
       </figure>
     </div>
@@ -60,28 +61,17 @@ layout: grund
 
   <section class="abschnitt">
     <h2>Die Welpen</h2>
-    {% if page.welpen.size > 0 %}
+    {% if welpen.size > 0 %}
+    <p class="welpen__hinweis">Jeder Welpe hat eine eigene Seite mit Fotos und Neuigkeiten. Einfach anklicken.</p>
     <ul class="welpen">
-      {% for w in page.welpen %}
-      <li class="welpe">
-        <div class="welpe__foto">{% include foto.html src=w.foto alt=w.name %}</div>
-        <div class="welpe__info">
-          <h3>{% if w.halsband %}{% include halsband.html farbe=w.halsband %}{% endif %}{{ w.name }}</h3>
-          <p class="welpe__daten">
-            {{ w.geschlecht }}{% if w.farbe %} · {{ w.farbe }}{% endif %}{% if w.halsband %} · Halsband {{ w.halsband }}{% endif %}
-          </p>
-          {% if w.text %}<p>{{ w.text }}</p>{% endif %}
-          {% include status.html s=w.status %}
-        </div>
-      </li>
-      {% endfor %}
+      {% for w in welpen %}{% include welpenkarte.html welpe=w %}{% endfor %}
     </ul>
     {% else %}
     <p class="hinweis">Sobald die Welpen geboren sind, stellen wir sie hier einzeln vor – mit Halsbandfarbe, Fotos und wöchentlichen Neuigkeiten. Interesse an einem Welpen aus diesem Wurf? <a href="{{ '/kontakt/' | relative_url }}">Schreiben Sie uns.</a></p>
     {% endif %}
   </section>
 
-  {% if page.bilder %}
+  {% if page.bilder.size > 0 %}
   <section class="abschnitt">
     <h2>Fotos</h2>
     {% include galerie.html bilder=page.bilder %}

@@ -1,21 +1,27 @@
 {%- comment -%}
   Bildergalerie mit Großansicht.
   {% include galerie.html bilder=page.bilder %}
-  Jedes Bild:  - datei: /assets/bilder/....jpg
-                 text: "Bildunterschrift"
+  Bilder dürfen einfache Pfade sein  (- /assets/bilder/foto.jpg)
+  oder Objekte mit Bildunterschrift  (- datei: /assets/bilder/foto.jpg
+                                        text: "Bildunterschrift")
 {%- endcomment -%}
 {%- if include.bilder and include.bilder.size > 0 -%}
 <div class="galerie{% if include.bilder.size == 1 %} galerie--einzeln{% endif %}">
   {%- for bild in include.bilder %}
+  {%- if bild.datei or bild.text -%}
+    {%- assign g_src = bild.datei -%}{%- assign g_text = bild.text -%}
+  {%- else -%}
+    {%- assign g_src = bild -%}{%- assign g_text = nil -%}
+  {%- endif %}
   <figure class="galerie__bild">
-    {%- if bild.datei and bild.datei != "" %}
-    <a href="{{ bild.datei | relative_url }}" data-gross data-text="{{ bild.text | escape }}">
-      {% include foto.html src=bild.datei alt=bild.text %}
+    {%- if g_src and g_src != "" %}
+    <a href="{{ g_src | relative_url }}" data-gross data-text="{{ g_text | escape }}">
+      {% include foto.html src=g_src alt=g_text %}
     </a>
     {%- else %}
     {% include foto.html %}
     {%- endif %}
-    {%- if bild.text %}<figcaption>{{ bild.text }}</figcaption>{% endif %}
+    {%- if g_text and g_text != "" %}<figcaption>{{ g_text }}</figcaption>{% endif %}
   </figure>
   {%- endfor %}
 </div>

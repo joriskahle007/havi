@@ -287,6 +287,46 @@ p { margin: 0 0 1em; }
 .welpe__info p:not(.welpe__daten) { margin-bottom: 0.6rem; }
 .halsband { width: 0.85rem; height: 0.85rem; border-radius: 50%; background: var(--farbe); box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); flex: none; }
 
+/* Welpenkarten (verlinkt) */
+.welpe__link { display: block; text-decoration: none; }
+.welpe__link:hover { color: inherit; }
+.welpe__link .welpe__foto { overflow: hidden; }
+.welpe__link img { transition: transform 0.5s ease; }
+.welpe__link:hover img { transform: scale(1.03); }
+.welpe__link:hover h3 { color: var(--honig); }
+.welpe__kurz { margin-bottom: 0.6rem; }
+.welpe__neu { font-style: italic; color: var(--tinte-weich); font-size: 0.92rem; margin: 0.5rem 0 0; }
+.welpen__hinweis { font-style: italic; color: var(--tinte-weich); margin-bottom: 1.5rem; }
+.welpen--klein { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
+.welpen--klein h3 { font-size: 1.5rem; }
+.welpengruppe { margin-bottom: 4rem; }
+
+.notiz__welpen { list-style: none; margin: 0 0 1.25rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; }
+.notiz__welpen a { display: inline-flex; align-items: center; gap: 0.45rem; text-decoration: none; font-family: var(--schrift-titel); font-size: 1.35rem; }
+
+/* Einzelner Welpe */
+.welpenseite__name { display: flex; align-items: center; gap: 0.25em; }
+.welpenseite__name .halsband { width: 0.2em; height: 0.2em; margin-right: 0.08em; }
+
+.gewicht { list-style: none; margin: 0; padding: 0; max-width: 46rem; border-top: 1px solid var(--tinte); }
+.gewicht li { display: grid; grid-template-columns: 9rem 1fr 5rem; gap: 1.25rem; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid var(--linie); }
+.gewicht__wann { font-family: var(--schrift-etikett); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinte-weich); line-height: 1.35; }
+.gewicht__wann small { display: block; font-family: var(--schrift-text); font-style: italic; text-transform: none; letter-spacing: 0; font-size: 0.85rem; color: var(--blass); }
+.gewicht__spur { height: 0.55rem; background: #e6dccb; }
+.gewicht__balken { display: block; height: 100%; background: var(--honig); }
+.gewicht__wert { font-family: var(--schrift-titel); font-size: 1.35rem; text-align: right; }
+@media (max-width: 40rem) { .gewicht li { grid-template-columns: 6.5rem 1fr 4rem; gap: 0.75rem; } }
+
+.neuigkeiten { list-style: none; margin: 0; padding: 0; }
+.neuigkeit { display: grid; gap: 0.75rem 3rem; padding: 2.25rem 0; border-top: 1px solid var(--linie); }
+.neuigkeit:first-child { border-top-color: var(--tinte); }
+@media (min-width: 52rem) { .neuigkeit { grid-template-columns: 11rem 1fr; } }
+.neuigkeit__wann { display: grid; gap: 0.2rem; align-content: start; }
+.neuigkeit__wann time { font-family: var(--schrift-etikett); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.neuigkeit__wann span { font-style: italic; color: var(--honig); }
+.neuigkeit__inhalt h3 { font-size: 1.9rem; margin-bottom: 0.4rem; }
+.neuigkeit__inhalt .galerie { margin-top: 1.25rem; }
+
 /* Würfe-Übersicht */
 .wurfliste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--tinte); }
 .wurfliste li { border-bottom: 1px solid var(--linie); }

@@ -1,0 +1,92 @@
+---
+layout: grund
+---
+{%- assign wurf = site.wuerfe | where: "buchstabe", page.wurf | first -%}
+{%- assign geschwister = site.welpen | where: "wurf", page.wurf | sort: "name" -%}
+{%- assign neuigkeiten = page.neuigkeiten | sort: "datum" | reverse -%}
+{%- assign hat_geburt = false -%}
+{%- if wurf.geburt and wurf.geburt != "" -%}{%- assign hat_geburt = true -%}{%- endif -%}
+<article class="rahmen welpenseite">
+  <header class="hund__kopf">
+    <div class="hund__titel">
+      <p class="etikett">
+        {% if wurf %}<a href="{{ wurf.url | relative_url }}">{{ page.wurf }}-Wurf</a>{% else %}{{ page.wurf }}-Wurf{% endif %}
+        · {{ wurf.mutter | default: "Hummel" }} &times; {{ wurf.vater.name | default: "…" }}
+      </p>
+      <h1 class="welpenseite__name">{% if page.halsband and page.halsband != "" %}{% include halsband.html farbe=page.halsband %}{% endif %}{{ page.name }}</h1>
+      {% include status.html s=page.status %}
+      {% if page.kurz and page.kurz != "" %}<p class="vorspann">{{ page.kurz }}</p>{% endif %}
+    </div>
+    <figure class="abzug abzug--rechts">
+      {% include foto.html src=page.foto alt=page.name %}
+      <figcaption>{{ page.name }}</figcaption>
+    </figure>
+  </header>
+
+  <dl class="eckdaten">
+    <div><dt>Geschlecht</dt><dd>{{ page.geschlecht }}</dd></div>
+    {% if page.farbe and page.farbe != "" %}<div><dt>Farbe</dt><dd>{{ page.farbe }}</dd></div>{% endif %}
+    {% if page.halsband and page.halsband != "" %}<div><dt>Halsband</dt><dd>{{ page.halsband }}</dd></div>{% endif %}
+    {% if hat_geburt %}
+    <div><dt>Geboren</dt><dd>{% include datum.html d=wurf.geburt kurz=true %}</dd></div>
+    {% endif %}
+    {% if page.geburtsgewicht %}<div><dt>Geburtsgewicht</dt><dd>{{ page.geburtsgewicht }} g</dd></div>{% endif %}
+  </dl>
+
+  {% assign geschichte = content | strip_html | strip %}
+  {% if geschichte != "" %}
+  <div class="fliesstext initial">
+    {{ content }}
+  </div>
+  {% endif %}
+
+  {% if page.gewichte.size > 0 %}
+  {%- assign gw = page.gewichte | sort: "datum" -%}
+  {%- assign gw_max = gw | map: "gramm" | sort | last | plus: 0 -%}
+  <section class="abschnitt">
+    <h2>Gewicht</h2>
+    <ol class="gewicht">
+      {% for g in gw %}
+      {%- if gw_max > 0 -%}{%- assign proz = g.gramm | times: 100 | divided_by: gw_max -%}{%- else -%}{%- assign proz = 0 -%}{%- endif %}
+      <li>
+        <span class="gewicht__wann">{% include datum.html d=g.datum kurz=true %}{% if hat_geburt %}<small>{% include lebensalter.html geburt=wurf.geburt datum=g.datum kurz=true %}</small>{% endif %}</span>
+        <span class="gewicht__spur"><span class="gewicht__balken" style="width: {{ proz }}%"></span></span>
+        <span class="gewicht__wert">{{ g.gramm }} g</span>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
+  <section class="abschnitt">
+    <h2>Neuigkeiten von {{ page.name }}</h2>
+    {% if neuigkeiten.size > 0 %}
+    <ol class="neuigkeiten">
+      {% for n in neuigkeiten %}
+      <li class="neuigkeit">
+        <div class="neuigkeit__wann">
+          <time datetime="{{ n.datum | date: '%Y-%m-%d' }}">{% include datum.html d=n.datum kurz=true %}</time>
+          {% if hat_geburt %}<span>{% include lebensalter.html geburt=wurf.geburt datum=n.datum %}</span>{% endif %}
+        </div>
+        <div class="neuigkeit__inhalt">
+          {% if n.titel and n.titel != "" %}<h3>{{ n.titel }}</h3>{% endif %}
+          {% if n.text and n.text != "" %}<div class="fliesstext">{{ n.text | markdownify }}</div>{% endif %}
+          {% include galerie.html bilder=n.bilder %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <p class="hinweis">Hier erzählen wir bald, wie es {{ page.name }} geht.</p>
+    {% endif %}
+  </section>
+
+  {% if geschwister.size > 1 %}
+  <section class="abschnitt">
+    <h2>Geschwister</h2>
+    <ul class="welpen welpen--klein">
+      {% for w in geschwister %}{% if w.url != page.url %}{% include welpenkarte.html welpe=w %}{% endif %}{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</article>

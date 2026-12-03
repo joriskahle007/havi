@@ -1,0 +1,34 @@
+---
+layout: grund
+title: Welpen
+permalink: /welpen/
+beschreibung: "Alle Welpen von Hummel – mit Fotos und Neuigkeiten, von der Wurfkiste bis ins neue Zuhause."
+---
+{%- assign wuerfe = site.wuerfe | sort: "buchstabe" | reverse -%}
+<div class="rahmen">
+  <header class="seitenkopf">
+    <p class="etikett">Unsere Welpen</p>
+    <h1>Welpen</h1>
+    <p class="vorspann">Jeder Welpe hat seine eigene Seite. Dort erzählen wir, wie er sich entwickelt, mit Fotos und Gewicht, von der ersten Woche bis ins neue Zuhause. So können Sie von Anfang an miterleben, wie es Ihrem Hund geht.</p>
+  </header>
+
+  {% assign gefunden = false %}
+  {% for wurf in wuerfe %}
+    {%- assign welpen = site.welpen | where: "wurf", wurf.buchstabe | sort: "name" -%}
+    {% if welpen.size > 0 %}
+    {% assign gefunden = true %}
+    <section class="welpengruppe">
+      <h2 class="album__titel">
+        <a href="{{ wurf.url | relative_url }}">Der {{ wurf.buchstabe }}-Wurf</a>
+        <span class="etikett">{% if wurf.geburt and wurf.geburt != "" %}geboren {% include datum.html d=wurf.geburt kurz=true %}{% endif %}</span>
+      </h2>
+      <ul class="welpen">
+        {% for w in welpen %}{% include welpenkarte.html welpe=w %}{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  {% endfor %}
+  {% unless gefunden %}
+  <p class="hinweis">Noch sind keine Welpen da. Sobald der erste Wurf geboren ist, stellen wir hier jeden Welpen einzeln vor. Wie es um den nächsten Wurf steht, lesen Sie bei den <a href="{{ '/wuerfe/' | relative_url }}">Würfen</a>.</p>
+  {% endunless %}
+</div>

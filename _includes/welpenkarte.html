@@ -1,0 +1,17 @@
+{%- comment -%}  {% include welpenkarte.html welpe=w %}  {%- endcomment -%}
+{%- assign wk = include.welpe -%}
+<li class="welpe">
+  <a class="welpe__link" href="{{ wk.url | relative_url }}">
+    <div class="welpe__foto">{% include foto.html src=wk.foto alt=wk.name %}</div>
+    <div class="welpe__info">
+      <h3>{% if wk.halsband and wk.halsband != "" %}{% include halsband.html farbe=wk.halsband %}{% endif %}{{ wk.name }}</h3>
+      <p class="welpe__daten">{{ wk.geschlecht }}{% if wk.farbe and wk.farbe != "" %} · {{ wk.farbe }}{% endif %}{% if wk.halsband and wk.halsband != "" %} · Halsband {{ wk.halsband }}{% endif %}</p>
+      {% if wk.kurz and wk.kurz != "" %}<p class="welpe__kurz">{{ wk.kurz }}</p>{% endif %}
+      {% include status.html s=wk.status %}
+      {%- if wk.neuigkeiten.size > 0 -%}
+        {%- assign wk_letzte = wk.neuigkeiten | sort: "datum" | last %}
+      <p class="welpe__neu">Neuigkeit vom {% include datum.html d=wk_letzte.datum kurz=true %}</p>
+      {%- endif %}
+    </div>
+  </a>
+</li>

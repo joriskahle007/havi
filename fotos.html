@@ -18,7 +18,7 @@ beschreibung: "Alle Fotos von Hummel und ihren Welpen."
     <section class="album">
       <h2 class="album__titel">
         <a href="{{ e.url | relative_url }}">{{ e.title }}</a>
-        <span class="etikett">{% include datum.html d=e.date kurz=true %}{% if e.wurf %} · {{ e.wurf }}-Wurf{% endif %}</span>
+        <span class="etikett">{% include datum.html d=e.date kurz=true %}{% if e.wurf and e.wurf != "" %} · {{ e.wurf }}-Wurf{% endif %}</span>
       </h2>
       {% include galerie.html bilder=e.bilder %}
     </section>

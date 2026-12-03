@@ -2,10 +2,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {%- if page.url == "/" -%}
   {%- assign seitentitel = site.title | append: " – " | append: site.untertitel -%}
+{%- elsif page.collection == "welpen" -%}
+  {%- assign seitentitel = page.name | append: " (" | append: page.wurf | append: "-Wurf) · " | append: site.title -%}
 {%- else -%}
   {%- assign seitentitel = page.title | append: " · " | append: site.title -%}
 {%- endif -%}
-{%- assign beschreibung = page.beschreibung | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 -%}
+{%- assign beschreibung = page.beschreibung | default: page.kurz | default: page.einleitung | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 -%}
 <title>{{ seitentitel }}</title>
 <meta name="description" content="{{ beschreibung | escape }}">
 <meta property="og:title" content="{{ seitentitel | escape }}">

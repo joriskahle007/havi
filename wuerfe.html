@@ -23,8 +23,9 @@ beschreibung: "Alle Würfe unserer Havaneser-Hündin Hummel, von A bis Z."
           <span class="wurfkarte__titel">{{ w.buchstabe }}-Wurf</span>
           <span class="wurfkarte__eltern">{{ w.mutter | default: "Hummel" }} &times; {{ w.vater.name | default: "Rüde noch offen" }}</span>
           <span class="wurfkarte__datum">
-            {% if w.geburt %}geboren am {% include datum.html d=w.geburt %}{% elsif w.erwartet %}erwartet: {{ w.erwartet }}{% endif %}
-            {% if w.welpen.size > 0 %} · {{ w.welpen.size }} Welpen{% endif %}
+            {%- assign w_welpen = site.welpen | where: "wurf", w.buchstabe -%}
+            {% if w.geburt and w.geburt != "" %}geboren am {% include datum.html d=w.geburt %}{% elsif w.erwartet and w.erwartet != "" %}erwartet: {{ w.erwartet }}{% endif %}
+            {% if w_welpen.size > 0 %} · {{ w_welpen.size }} Welpen{% endif %}
           </span>
         </span>
         {% include status.html s=w.status %}

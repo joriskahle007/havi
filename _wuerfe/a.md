@@ -18,21 +18,8 @@ erwartet: "2027"              # Freitext, z. B. "Ende März 2027"
 # deckdatum: 2027-01-20
 # geburt: 2027-03-24          # ab hier zählt das Tagebuch die Lebenswochen
 
-# Welpen eintragen, sobald sie da sind.
-# Status je Welpe: verfuegbar | reserviert | vergeben | bleibt
-# welpen:
-#   - name: "Amy"
-#     geschlecht: Hündin        # genau "Hündin" oder "Rüde"
-#     farbe: "creme"
-#     halsband: rot             # rot, blau, grün, gelb, orange, lila, rosa, türkis …
-#     foto: /assets/bilder/wuerfe/a/amy.jpg
-#     status: reserviert
-#     text: "Die Neugierigste von allen."
-#   - name: "Anton"
-#     geschlecht: Rüde
-#     farbe: "schwarz-weiß"
-#     halsband: blau
-#     status: verfuegbar
+# Die Welpen bekommen jeweils eine eigene Datei im Ordner _welpen/
+# (am einfachsten über den Verwaltungsbereich anlegen, siehe README).
 
 # bilder:
 #   - datei: /assets/bilder/wuerfe/a/alle-zusammen.jpg

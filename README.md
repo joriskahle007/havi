@@ -16,6 +16,32 @@ Erreichbar unter: https://havis-aufderhaar.de
 2. Im Repository unter **Settings → Pages → Custom domain** `havis-aufderhaar.de` eintragen und, sobald verfügbar, **Enforce HTTPS** anhaken.
 3. In `_config.yml` setzen: `url: "https://havis-aufderhaar.de"` und `baseurl: ""`.
 
+## Verwaltungsbereich (ohne IT-Kenntnisse)
+
+Inhalte lassen sich bequem im Browser pflegen, auch am Handy: **https://havis-aufderhaar.de/admin** (leitet weiter zu Pages CMS).
+
+Dort gibt es vier Bereiche: **Welpen**, **Tagebuch**, **Würfe** und **Hummel**. Fotos lassen sich direkt hochladen. Nach dem Speichern ist die Änderung nach etwa einer Minute auf der Seite.
+
+**Einmalige Einrichtung (Repository-Besitzer):**
+1. https://app.pagescms.org öffnen und **mit GitHub anmelden**.
+2. Die Pages-CMS-App für das Repository `havi` installieren, wenn danach gefragt wird.
+3. Das Projekt `havi` öffnen. Unter **Collaborators → Invite collaborator** weitere Personen per E-Mail einladen. Sie brauchen **kein** GitHub-Konto und melden sich über einen Link in der E-Mail an.
+
+Die Oberfläche von Pages CMS ist englisch, alle Felder sind aber deutsch beschriftet.
+
+**Fotos:** Große Handyfotos werden nach dem Hochladen automatisch auf 1800 Pixel verkleinert. Dabei werden auch die Metadaten entfernt, also auch der GPS-Standort, an dem das Foto aufgenommen wurde. Das erledigt die GitHub Action `.github/workflows/fotos-verkleinern.yml`.
+
+## Welpen
+
+Jeder Welpe ist eine eigene Datei in `_welpen/` (z. B. `_welpen/a-amy.md`) und bekommt eine eigene Seite unter `/welpen/a-amy/`. Darauf stehen:
+
+- Porträt, Geschlecht, Farbe, Halsbandfarbe und Status
+- seine Geschichte
+- eine **Gewichtskurve** (Liste aus Datum und Gramm)
+- **Neuigkeiten** mit Datum, Text und Fotos. Das Alter wird automatisch aus dem Geburtstag des Wurfs berechnet: „12. Lebenstag, 2. Lebenswoche“ und später „5 Monate alt“. So können die neuen Familien auch nach dem Auszug weiter verfolgen, wie es ihrem Hund geht.
+
+Die Welpen erscheinen automatisch auf der Wurfseite, der Übersicht **Welpen** und der Startseite.
+
 ## 2. Erst einmal anpassen
 
 | Datei | Was |
@@ -56,7 +82,7 @@ Status des Wurfs (`status:`):
 | `geboren` | Die Welpen sind da |
 | `abgeschlossen` | Alle ausgezogen |
 
-Status der Welpen: `verfuegbar`, `reserviert`, `vergeben`, `bleibt`.
+Status der Welpen (in der Welpen-Datei): `verfuegbar`, `reserviert`, `vergeben`, `bleibt`.
 Halsbandfarben: rot, blau, hellblau, grün, hellgrün, gelb, orange, lila, rosa, türkis, braun, schwarz, weiß, grau.
 
 ## 6. Lokale Vorschau (optional)
@@ -77,7 +103,10 @@ _config.yml        Einstellungen
 _data/             Menü
 _layouts/          Seitenvorlagen (grund, seite, hund, wurf, eintrag)
 _includes/         Bausteine (Kopf, Fuß, Galerie, Alphabet …)
-_wuerfe/           ein Datei pro Wurf
+_wuerfe/           eine Datei pro Wurf
+_welpen/           eine Datei pro Welpe
+.pages.yml         Einstellungen für den Verwaltungsbereich
+admin/             Weiterleitung zur Verwaltung
 _posts/            Tagebucheinträge
 _drafts/           Vorlagen, werden nicht veröffentlicht
 assets/            CSS, JavaScript, Schriften, Bilder

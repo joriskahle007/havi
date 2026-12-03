@@ -32,6 +32,12 @@ title: Start
         <h2>Der {{ aktuell.buchstabe }}-Wurf</h2>
         {% include status.html s=aktuell.status %}
         <p>{{ aktuell.einleitung }}</p>
+        {%- assign aktuell_welpen = site.welpen | where: "wurf", aktuell.buchstabe | sort: "name" -%}
+        {% if aktuell_welpen.size > 0 %}
+        <ul class="notiz__welpen">
+          {% for w in aktuell_welpen %}<li><a href="{{ w.url | relative_url }}">{% if w.halsband and w.halsband != "" %}{% include halsband.html farbe=w.halsband %}{% endif %}{{ w.name }}</a></li>{% endfor %}
+        </ul>
+        {% endif %}
         <a class="textlink" href="{{ aktuell.url | relative_url }}">Alles zum {{ aktuell.buchstabe }}-Wurf →</a>
       </div>
     </div>

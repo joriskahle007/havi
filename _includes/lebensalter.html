@@ -1,0 +1,22 @@
+{%- comment -%}
+  Alter eines Welpen an einem Datum.
+  {% include lebensalter.html geburt=wurf.geburt datum=page.date %}
+  -> "12. Lebenstag, 2. Lebenswoche" · ab 16 Wochen "5 Monate alt" · ab 2 Jahren "3 Jahre alt"
+{%- endcomment -%}
+{%- if include.geburt and include.geburt != "" and include.datum and include.datum != "" -%}
+{%- assign t_g = include.geburt | date: "%s" | plus: 0 -%}
+{%- assign t_d = include.datum | date: "%s" | plus: 0 -%}
+{%- if t_d >= t_g -%}
+{%- assign tage = t_d | minus: t_g | plus: 43200 | divided_by: 86400 | floor -%}
+{%- assign woche = tage | divided_by: 7 | floor | plus: 1 -%}
+{%- if tage >= 730 -%}
+{{ tage | divided_by: 365 | floor }} Jahre alt
+{%- elsif tage >= 112 -%}
+{{ tage | divided_by: 30 | floor }} Monate alt
+{%- elsif include.kurz -%}
+{{ woche }}. Lebenswoche
+{%- else -%}
+{{ tage | plus: 1 }}. Lebenstag, {{ woche }}. Lebenswoche
+{%- endif -%}
+{%- endif -%}
+{%- endif -%}
