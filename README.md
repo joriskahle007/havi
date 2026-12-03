@@ -1,16 +1,20 @@
-# Hummels Havaneser – Webseite
+# Havis auf der Haar – Webseite
 
 Eine Jekyll-Seite für GitHub Pages. GitHub baut sie automatisch, sobald Dateien hochgeladen werden. Programmierkenntnisse braucht man dafür nicht: Alle Inhalte stehen in einfachen Textdateien (Markdown).
 
 ## 1. Online stellen
 
-1. Auf GitHub ein neues Repository anlegen. Am einfachsten heißt es **`<benutzername>.github.io`**. Dann ist die Seite unter `https://<benutzername>.github.io` erreichbar, und Links und Bilder funktionieren ohne weitere Einstellung.
-2. Alle Dateien aus diesem Ordner hochladen (per `git push` oder über „Add file → Upload files“).
-3. Im Repository unter **Settings → Pages** bei „Build and deployment“ die Quelle **Deploy from a branch** wählen, Branch `main`, Ordner `/ (root)`.
-4. Nach ein bis zwei Minuten ist die Seite online.
+Die Seite liegt im Repository `joriskahle007/havi` und wird von GitHub Pages aus dem Branch `main` gebaut. Jede Änderung, die dort landet, ist nach etwa einer Minute online.
 
-> Heißt das Repository anders (z. B. `havi`), in `_config.yml` `baseurl: "/havi"` eintragen.
-> Eine eigene Domain (z. B. `hummels-havaneser.de`) lässt sich unter Settings → Pages hinterlegen. Dann bleibt `baseurl: ""`.
+Aktuell erreichbar unter: http://joriskahle.de/havi/
+
+### Domain havis-aufderhaar.de verknüpfen
+
+1. Beim Domain-Anbieter die DNS-Einträge setzen:
+   - `havis-aufderhaar.de`: vier **A-Einträge** auf `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (bestehende A/AAAA-Einträge entfernen)
+   - `www.havis-aufderhaar.de`: **CNAME** auf `joriskahle007.github.io`
+2. Im Repository unter **Settings → Pages → Custom domain** `havis-aufderhaar.de` eintragen und, sobald verfügbar, **Enforce HTTPS** anhaken.
+3. In `_config.yml` setzen: `url: "https://havis-aufderhaar.de"` und `baseurl: ""`.
 
 ## 2. Erst einmal anpassen
 
