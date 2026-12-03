@@ -11,7 +11,7 @@
       {%- assign wk_letzte = nil -%}
       {%- for p in site.posts -%}{%- if p.welpen contains wk.name -%}{%- assign wk_letzte = p -%}{%- break -%}{%- endif -%}{%- endfor -%}
       {%- if wk_letzte %}
-      <p class="welpe__neu">Neuigkeit vom {% include datum.html d=wk_letzte.date kurz=true %}</p>
+      <p class="welpe__neu">Letzter Tagebucheintrag: {% include datum.html d=wk_letzte.date kurz=true %}</p>
       {%- endif %}
     </div>
   </a>

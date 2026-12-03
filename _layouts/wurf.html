@@ -10,8 +10,7 @@ layout: grund
 {%- capture wurf_urls -%}
   {%- for p in site.posts -%}
     {%- assign treffer = false -%}
-    {%- if p.wurf == page.buchstabe -%}{%- assign treffer = true -%}{%- endif -%}
-    {%- for n in p.welpen -%}{%- if welpennamen contains n -%}{%- assign treffer = true -%}{%- endif -%}{%- endfor -%}
+    {%- if p.wurf == page.buchstabe -%}{%- unless p.welpen.size > 0 -%}{%- assign treffer = true -%}{%- endunless -%}{%- endif -%}
     {%- if treffer -%}|{{ p.url }}|{%- endif -%}
   {%- endfor -%}
 {%- endcapture -%}
@@ -74,7 +73,7 @@ layout: grund
   <section class="abschnitt">
     <h2>Die Welpen</h2>
     {% if welpen.size > 0 %}
-    <p class="welpen__hinweis">Jeder Welpe hat eine eigene Seite mit Fotos und Neuigkeiten. Einfach anklicken.</p>
+    <p class="welpen__hinweis">Jeder Welpe hat sein eigenes Tagebuch mit Fotos. Einfach anklicken.</p>
     <ul class="welpen">
       {% for w in welpen %}{% include welpenkarte.html welpe=w %}{% endfor %}
     </ul>
@@ -90,14 +89,12 @@ layout: grund
   </section>
   {% endif %}
 
+  {% if wurf_urls != "" %}
   <section class="abschnitt">
-    <h2>Tagebuch zum {{ page.buchstabe }}-Wurf</h2>
-    {% if wurf_urls != "" %}
-      {% include eintragsliste.html eintraege=site.posts nur=wurf_urls %}
-    {% else %}
-      <p class="hinweis">Noch keine Einträge – das erste folgt bald.</p>
-    {% endif %}
+    <h2>Allgemeines zum {{ page.buchstabe }}-Wurf</h2>
+    {% include eintragsliste.html eintraege=site.posts nur=wurf_urls %}
   </section>
+  {% endif %}
 
   {% if alle.size > 1 %}
   <nav class="blaettern" aria-label="Weitere Würfe">

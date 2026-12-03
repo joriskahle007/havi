@@ -10,7 +10,7 @@
     {%- assign e_welpe = site.welpen | where: "name", e.welpen[0] | first -%}
     {%- assign e_wurf = e_welpe.wurf | default: "" -%}
   {%- endif %}
-  <li class="liste__eintrag" data-wurf="{% if e_wurf != "" %}{{ e_wurf }}{% else %}hummel{% endif %}">
+  <li class="liste__eintrag" data-filter="|{% if e.welpen.size > 0 %}{{ e.welpen | join: '|' }}{% else %}hummel{% endif %}|">
     <a href="{{ e.url | relative_url }}">
       <time class="liste__datum" datetime="{{ e.date | date: '%Y-%m-%d' }}">{% include datum.html d=e.date kurz=true %}</time>
       <span class="liste__text">

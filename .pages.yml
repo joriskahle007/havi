@@ -16,20 +16,30 @@ media:
 content:
   # ------------------------------------------------------------------
   - name: neuigkeiten
-    label: Neuigkeiten
+    label: Tagebuch
     icon: notebook-pen
     type: collection
     path: _posts
     filename: "{year}-{month}-{day}-{primary}.md"
     create:
-      label: Neue Neuigkeit schreiben
+      label: Neuer Tagebucheintrag
     view:
       primary: title
-      fields: [title, date]
+      fields: [title, welpen, date]
       default:
         sort: date
         order: desc
     fields:
+      - name: welpen
+        label: Für welchen Welpen?
+        description: "Der Eintrag erscheint im Tagebuch dieses Welpen. Bei Fotos mit mehreren Welpen einfach mehrere auswählen. Leer lassen, wenn es um Hummel geht."
+        type: reference
+        options:
+          collection: welpen
+          multiple: true
+          value: "{fields.name}"
+          label: "{fields.name} ({fields.wurf}-Wurf)"
+          search: name
       - name: title
         label: Überschrift
         type: string
@@ -38,16 +48,6 @@ content:
         type: date
         options:
           format: yyyy-MM-dd
-      - name: welpen
-        label: Um welche Welpen geht es?
-        description: "Optional. Der Eintrag erscheint dann auch auf der Seite dieser Welpen."
-        type: reference
-        options:
-          collection: welpen
-          multiple: true
-          value: "{fields.name}"
-          label: "{fields.name} ({fields.wurf}-Wurf)"
-          search: name
       - name: body
         label: Text
         type: rich-text

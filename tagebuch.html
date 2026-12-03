@@ -2,23 +2,26 @@
 layout: grund
 title: Tagebuch
 permalink: /tagebuch/
-beschreibung: "Unser Zuchttagebuch: Neuigkeiten von Hummel und ihren Welpen."
+beschreibung: "Das Tagebuch unserer Welpen und von Hummel – mit Fotos von Woche zu Woche."
 ---
-{%- assign wuerfe = site.wuerfe | sort: "buchstabe" -%}
+{%- assign wuerfe = site.wuerfe | sort: "buchstabe" | reverse -%}
 <div class="rahmen">
   <header class="seitenkopf">
     <p class="etikett">Zuchttagebuch</p>
     <h1>Tagebuch</h1>
-    <p class="vorspann">Was bei uns passiert, Woche für Woche: von Hummels Alltag bis zum ersten Ausflug der Welpen in den Garten.</p>
+    <p class="vorspann">Jeder Welpe hat sein eigenes Tagebuch. Hier sehen Sie alle Einträge auf einen Blick. Mit einem Klick auf einen Namen sehen Sie nur die Einträge zu diesem Welpen.</p>
   </header>
 
-  {% if wuerfe.size > 0 %}
-  <div class="filter" role="group" aria-label="Einträge filtern">
+  <div class="filter" role="group" aria-label="Einträge nach Welpe filtern">
     <button type="button" data-filter="alle" aria-pressed="true">Alle</button>
     <button type="button" data-filter="hummel" aria-pressed="false">Hummel</button>
-    {% for w in wuerfe %}<button type="button" data-filter="{{ w.buchstabe }}" aria-pressed="false">{{ w.buchstabe }}-Wurf</button>{% endfor %}
+    {%- for w in wuerfe -%}
+      {%- assign wurfwelpen = site.welpen | where: "wurf", w.buchstabe | sort: "name" -%}
+      {%- for welpe in wurfwelpen %}
+    <button type="button" data-filter="{{ welpe.name | escape }}" aria-pressed="false">{% if welpe.halsband and welpe.halsband != "" %}{% include halsband.html farbe=welpe.halsband %}{% endif %}{{ welpe.name }}</button>
+      {%- endfor -%}
+    {%- endfor %}
   </div>
-  {% endif %}
 
   {% include eintragsliste.html eintraege=site.posts %}
   <p class="hinweis filter__leer" hidden>Zu dieser Auswahl gibt es noch keine Einträge.</p>

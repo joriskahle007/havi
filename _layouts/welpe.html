@@ -58,7 +58,7 @@ layout: grund
   {% endif %}
 
   <section class="abschnitt">
-    <h2>Neuigkeiten von {{ page.name }}</h2>
+    <h2>Tagebuch von {{ page.name }}</h2>
     {%- assign gefunden = false -%}
     <ol class="neuigkeiten">
       {%- for n in site.posts -%}
@@ -79,7 +79,7 @@ layout: grund
       {%- endfor %}
     </ol>
     {% unless gefunden %}
-    <p class="hinweis">Hier erzählen wir bald, wie es {{ page.name }} geht.</p>
+    <p class="hinweis">Das Tagebuch von {{ page.name }} beginnt bald. Hier erzählen wir, wie es {{ page.name }} geht, mit Fotos von Woche zu Woche.</p>
     {% endunless %}
   </section>
 

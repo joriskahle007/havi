@@ -63,11 +63,16 @@
       filter.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b === knopf ? "true" : "false"); });
       var sichtbar = 0;
       eintraege.forEach(function (li) {
-        var an = wert === "alle" || li.dataset.wurf === wert;
+        var an = wert === "alle" || (li.dataset.filter || "").indexOf("|" + wert + "|") !== -1;
         li.hidden = !an;
         if (an) sichtbar++;
       });
       if (leer) leer.hidden = sichtbar > 0;
     });
+    var start = decodeURIComponent(location.hash.slice(1));
+    if (start) {
+      var knopf = Array.prototype.find.call(filter.querySelectorAll("button[data-filter]"), function (b) { return b.dataset.filter === start; });
+      if (knopf) knopf.click();
+    }
   }
 })();
