@@ -49,17 +49,9 @@ chronik:
     titel: "Der A-Wurf"
     text: "Hummels erster Wurf. Alles dazu im Tagebuch."
 
-bilder:
-  - datei: ""
-    text: "Erste Tage bei uns"
-  - datei: ""
-    text: "Im Garten"
-  - datei: ""
-    text: "Nach dem Trimmen"
+bilder: []
 ---
 
 Hier erzählen Sie Hummels Geschichte. Wie sind Sie auf den Havaneser gekommen, wie kam Hummel zu Ihnen, was macht sie besonders? Ein paar Absätze reichen, und Leser mögen gerade die kleinen Anekdoten.
 
-Zum Beispiel: Wie sie morgens als Erste wach ist, welches Spielzeug sie seit Jahren nicht hergibt oder wie sie Besuch begrüßt. Dieser Text steht in der Datei `hummel.md` und lässt sich dort direkt bearbeiten.
-
-Auch der Steckbrief, die Gesundheitsergebnisse, die Chronik und das Fotoalbum stehen oben in derselben Datei.
+Zum Beispiel: Wie sie morgens als Erste wach ist, welches Spielzeug sie seit Jahren nicht hergibt oder wie sie Besuch begrüßt. Diesen Text bearbeiten Sie in der Verwaltung unter „Hummel“.

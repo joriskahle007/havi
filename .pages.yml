@@ -172,3 +172,29 @@ content:
       - name: body
         label: Text
         type: rich-text
+
+  # ------------------------------------------------------------------
+  - name: hummel
+    label: Hummel
+    icon: heart
+    type: file
+    path: hummel.md
+    fields:
+      - name: foto
+        label: Foto von Hummel
+        description: "Erscheint auf der Startseite und auf Hummels Seite."
+        type: image
+      - name: foto_text
+        label: Bildunterschrift
+        type: string
+      - name: einleitung
+        label: Ein Satz über Hummel
+        type: string
+      - name: body
+        label: Hummels Geschichte
+        type: rich-text
+      - name: bilder
+        label: Weitere Fotos (Fotoalbum)
+        type: image
+        options:
+          multiple: true
