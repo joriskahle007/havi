@@ -6,10 +6,10 @@ untertitel: "Havaneser-Zucht"
 description: "Havis auf der Haar – Havaneser-Zucht. Die Geschichte unserer Havaneser-Hündin Hummel und ihrer Würfe – mit Tagebuch und Fotos."
 
 # Kontakt (erscheint im Footer und auf der Kontaktseite)
-inhaber: "Vorname Nachname"          # TODO
-ort: "Musterstadt"                    # TODO
-email: "kontakt@example.de"           # TODO
-telefon: "0123 456789"                # TODO, oder leer lassen: ""
+inhaber: "Saskia Kahle"          # TODO
+ort: "Wennigloh"                    # TODO
+email: "kontakt@havis-aufderhaar.de"           # TODO
+telefon: "+49 178 5084863"                # TODO, oder leer lassen: ""
 verein: "Mitglied im ……"              # TODO, z. B. Zuchtverein / VDH – oder leer lassen
 seit: 2026
 
