@@ -33,7 +33,6 @@ content:
       - name: title
         label: Überschrift
         type: string
-        required: true
       - name: date
         label: Datum
         type: date
@@ -81,17 +80,14 @@ content:
       - name: name
         label: Name
         type: string
-        required: true
       - name: wurf
         label: Wurf
         type: select
-        required: true
         options:
           values: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"]
       - name: geschlecht
         label: Geschlecht
         type: select
-        required: true
         options:
           values: ["Hündin", "Rüde"]
       - name: status
@@ -141,7 +137,6 @@ content:
       - name: buchstabe
         label: Buchstabe
         type: select
-        required: true
         options:
           values: ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"]
       - name: status
