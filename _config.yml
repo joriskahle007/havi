@@ -16,8 +16,8 @@ seit: 2026
 # GitHub Pages:
 #  - Repository heißt  <benutzername>.github.io   ->  baseurl: ""
 #  - Repository heißt z. B. "havi"                ->  baseurl: "/havi"
-url: ""
-baseurl: "/havi"   # sobald die eigene Domain verknüpft ist: baseurl: ""
+url: "https://havis-aufderhaar.de"
+baseurl: ""
 
 # ------------------------------------------------------------
 #  Technik – normalerweise nichts ändern

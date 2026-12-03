@@ -6,7 +6,7 @@ Eine Jekyll-Seite für GitHub Pages. GitHub baut sie automatisch, sobald Dateien
 
 Die Seite liegt im Repository `joriskahle007/havi` und wird von GitHub Pages aus dem Branch `main` gebaut. Jede Änderung, die dort landet, ist nach etwa einer Minute online.
 
-Aktuell erreichbar unter: http://joriskahle.de/havi/
+Erreichbar unter: https://havis-aufderhaar.de
 
 ### Domain havis-aufderhaar.de verknüpfen
 
