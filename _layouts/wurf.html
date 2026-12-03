@@ -21,7 +21,7 @@ layout: grund
     <div class="wurf__titel">
       <p class="etikett">Wurf {{ page.buchstabe }} · {{ page.mutter | default: "Hummel" }} &times; {% if vater != "" %}{{ vater }}{% else %}Rüde noch offen{% endif %}</p>
       <h1>Der {{ page.buchstabe }}-Wurf</h1>
-      {% include status.html s=page.status %}
+      {% include wurfstatus.html wurf=page %}{% include status.html s=wurfstatus %}
       {% if page.einleitung and page.einleitung != "" %}<p class="vorspann">{{ page.einleitung }}</p>{% endif %}
     </div>
   </header>

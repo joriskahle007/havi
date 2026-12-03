@@ -3,7 +3,8 @@
   {%- for b in buchstaben -%}
   {%- assign w = site.wuerfe | where: "buchstabe", b | first -%}
   {%- if w %}
-  <li class="alphabet__feld alphabet__feld--{{ w.status }}">
+  {%- include wurfstatus.html wurf=w %}
+  <li class="alphabet__feld alphabet__feld--{{ wurfstatus }}">
     <a href="{{ w.url | relative_url }}" title="{{ b }}-Wurf">{{ b }}<span class="sr">-Wurf</span></a>
   </li>
   {%- else %}

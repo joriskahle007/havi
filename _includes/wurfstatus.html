@@ -1,0 +1,16 @@
+{%- comment -%}
+  Ermittelt den angezeigten Status eines Wurfs und legt ihn in "wurfstatus" ab.
+  {% include wurfstatus.html wurf=w %}  ->  danach {{ wurfstatus }}
+  Sind Welpen angelegt oder ist ein Geburtstag eingetragen, gilt der Wurf als
+  geboren – auch wenn in der Verwaltung noch "geplant"/"erwartet" steht.
+  "abgeschlossen" (Alle ausgezogen) wird immer übernommen.
+{%- endcomment -%}
+{%- assign wurfstatus = include.wurf.status | default: "geplant" -%}
+{%- unless wurfstatus == "abgeschlossen" or wurfstatus == "geboren" -%}
+  {%- assign ws_welpen = site.welpen | where: "wurf", include.wurf.buchstabe -%}
+  {%- if ws_welpen.size > 0 -%}
+    {%- assign wurfstatus = "geboren" -%}
+  {%- elsif include.wurf.geburt and include.wurf.geburt != "" -%}
+    {%- assign wurfstatus = "geboren" -%}
+  {%- endif -%}
+{%- endunless -%}

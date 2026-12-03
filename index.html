@@ -30,7 +30,7 @@ title: Start
       <span class="notiz__buchstabe" aria-hidden="true">{{ aktuell.buchstabe }}</span>
       <div>
         <h2>Der {{ aktuell.buchstabe }}-Wurf</h2>
-        {% include status.html s=aktuell.status %}
+        {% include wurfstatus.html wurf=aktuell %}{% include status.html s=wurfstatus %}
         <p>{{ aktuell.einleitung }}</p>
         {%- assign aktuell_welpen = site.welpen | where: "wurf", aktuell.buchstabe | sort: "name" -%}
         {% if aktuell_welpen.size > 0 %}

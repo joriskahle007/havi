@@ -28,7 +28,7 @@ beschreibung: "Alle Würfe unserer Havaneser-Hündin Hummel, von A bis Z."
             {% if w_welpen.size > 0 %} · {{ w_welpen.size }} Welpen{% endif %}
           </span>
         </span>
-        {% include status.html s=w.status %}
+        {% include wurfstatus.html wurf=w %}{% include status.html s=wurfstatus %}
       </a>
     </li>
     {% endfor %}
