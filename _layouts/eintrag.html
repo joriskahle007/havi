@@ -2,8 +2,13 @@
 layout: grund
 ---
 {%- assign wurf = nil -%}
-{%- if page.wurf and page.wurf != "" -%}
-  {%- assign wurf = site.wuerfe | where: "buchstabe", page.wurf | first -%}
+{%- assign e_wurf = page.wurf | default: "" -%}
+{%- if e_wurf == "" and page.welpen.size > 0 -%}
+  {%- assign e_welpe = site.welpen | where: "name", page.welpen[0] | first -%}
+  {%- assign e_wurf = e_welpe.wurf | default: "" -%}
+{%- endif -%}
+{%- if e_wurf != "" -%}
+  {%- assign wurf = site.wuerfe | where: "buchstabe", e_wurf | first -%}
 {%- endif -%}
 <article class="rahmen eintrag">
   <header class="seitenkopf">
@@ -12,6 +17,12 @@ layout: grund
       {% if wurf %} · <a href="{{ wurf.url | relative_url }}">{{ wurf.buchstabe }}-Wurf</a>
         {%- capture alter -%}{% include lebensalter.html geburt=wurf.geburt datum=page.date %}{%- endcapture -%}
         {%- if alter != "" %} · {{ alter }}{% endif -%}
+      {% endif %}
+      {%- if page.welpen.size > 0 %} · über
+        {% for n in page.welpen -%}
+          {%- assign ew = site.welpen | where: "name", n | first -%}
+          {%- if ew %}<a href="{{ ew.url | relative_url }}">{{ n }}</a>{% else %}{{ n }}{% endif %}{% unless forloop.last %}, {% endunless %}
+        {%- endfor -%}
       {% endif %}
     </p>
     <h1>{{ page.title }}</h1>

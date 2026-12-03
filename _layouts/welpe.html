@@ -3,7 +3,6 @@ layout: grund
 ---
 {%- assign wurf = site.wuerfe | where: "buchstabe", page.wurf | first -%}
 {%- assign geschwister = site.welpen | where: "wurf", page.wurf | sort: "name" -%}
-{%- assign neuigkeiten = page.neuigkeiten | sort: "datum" | reverse -%}
 {%- assign hat_geburt = false -%}
 {%- if wurf.geburt and wurf.geburt != "" -%}{%- assign hat_geburt = true -%}{%- endif -%}
 <article class="rahmen welpenseite">
@@ -11,7 +10,7 @@ layout: grund
     <div class="hund__titel">
       <p class="etikett">
         {% if wurf %}<a href="{{ wurf.url | relative_url }}">{{ page.wurf }}-Wurf</a>{% else %}{{ page.wurf }}-Wurf{% endif %}
-        · {{ wurf.mutter | default: "Hummel" }} &times; {{ wurf.vater.name | default: "…" }}
+        · {{ wurf.mutter | default: "Hummel" }} &times; {{ wurf.vater.name | default: wurf.vatername | default: "…" }}
       </p>
       <h1 class="welpenseite__name">{% if page.halsband and page.halsband != "" %}{% include halsband.html farbe=page.halsband %}{% endif %}{{ page.name }}</h1>
       {% include status.html s=page.status %}
@@ -60,25 +59,28 @@ layout: grund
 
   <section class="abschnitt">
     <h2>Neuigkeiten von {{ page.name }}</h2>
-    {% if neuigkeiten.size > 0 %}
+    {%- assign gefunden = false -%}
     <ol class="neuigkeiten">
-      {% for n in neuigkeiten %}
+      {%- for n in site.posts -%}
+      {%- if n.welpen contains page.name -%}
+      {%- assign gefunden = true %}
       <li class="neuigkeit">
         <div class="neuigkeit__wann">
-          <time datetime="{{ n.datum | date: '%Y-%m-%d' }}">{% include datum.html d=n.datum kurz=true %}</time>
-          {% if hat_geburt %}<span>{% include lebensalter.html geburt=wurf.geburt datum=n.datum %}</span>{% endif %}
+          <time datetime="{{ n.date | date: '%Y-%m-%d' }}">{% include datum.html d=n.date kurz=true %}</time>
+          {% if hat_geburt %}<span>{% include lebensalter.html geburt=wurf.geburt datum=n.date %}</span>{% endif %}
         </div>
         <div class="neuigkeit__inhalt">
-          {% if n.titel and n.titel != "" %}<h3>{{ n.titel }}</h3>{% endif %}
-          {% if n.text and n.text != "" %}<div class="fliesstext">{{ n.text | markdownify }}</div>{% endif %}
+          <h3><a href="{{ n.url | relative_url }}">{{ n.title }}</a></h3>
+          <div class="fliesstext">{{ n.content | markdownify }}</div>
           {% include galerie.html bilder=n.bilder %}
         </div>
       </li>
-      {% endfor %}
+      {%- endif -%}
+      {%- endfor %}
     </ol>
-    {% else %}
+    {% unless gefunden %}
     <p class="hinweis">Hier erzählen wir bald, wie es {{ page.name }} geht.</p>
-    {% endif %}
+    {% endunless %}
   </section>
 
   {% if geschwister.size > 1 %}

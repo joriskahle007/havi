@@ -8,7 +8,7 @@ einleitung: "Hummels erster Wurf. Wir planen ihn sorgfältig und berichten hier 
 mutter: Hummel
 mutter_foto: ""               # z. B. /assets/bilder/hummel/portrait.jpg
 
-# Den Vater eintragen, sobald er feststeht:
+# Den Vater eintragen, sobald er feststeht (einfach: vatername: "Carlos"):
 # vater:
 #   name: "Name des Rüden"
 #   foto: /assets/bilder/wuerfe/a/vater.jpg

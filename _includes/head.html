@@ -2,6 +2,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {%- if page.url == "/" -%}
   {%- assign seitentitel = site.title | append: " – " | append: site.untertitel -%}
+{%- elsif page.collection == "wuerfe" -%}
+  {%- assign seitentitel = page.buchstabe | append: "-Wurf · " | append: site.title -%}
 {%- elsif page.collection == "welpen" -%}
   {%- assign seitentitel = page.name | append: " (" | append: page.wurf | append: "-Wurf) · " | append: site.title -%}
 {%- else -%}

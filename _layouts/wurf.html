@@ -1,14 +1,26 @@
 ---
 layout: grund
 ---
-{%- assign eintraege = site.posts | where: "wurf", page.buchstabe -%}
 {%- assign welpen = site.welpen | where: "wurf", page.buchstabe | sort: "name" -%}
+{%- assign welpennamen = welpen | map: "name" -%}
+{%- assign vater = page.vater.name | default: page.vatername | default: "" -%}
+{%- assign hummel = site.pages | where: "url", "/hummel/" | first -%}
+{%- assign mutterfoto = page.mutter_foto | default: hummel.foto -%}
+{%- comment -%} Einträge: dem Wurf zugeordnet ODER über einen seiner Welpen {%- endcomment -%}
+{%- capture wurf_urls -%}
+  {%- for p in site.posts -%}
+    {%- assign treffer = false -%}
+    {%- if p.wurf == page.buchstabe -%}{%- assign treffer = true -%}{%- endif -%}
+    {%- for n in p.welpen -%}{%- if welpennamen contains n -%}{%- assign treffer = true -%}{%- endif -%}{%- endfor -%}
+    {%- if treffer -%}|{{ p.url }}|{%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
 {%- assign alle = site.wuerfe | sort: "buchstabe" -%}
 <article class="rahmen wurf">
   <header class="wurf__kopf">
     <span class="wurf__buchstabe" aria-hidden="true">{{ page.buchstabe }}</span>
     <div class="wurf__titel">
-      <p class="etikett">Wurf {{ page.buchstabe }} · {{ page.mutter | default: "Hummel" }} &times; {{ page.vater.name | default: "Rüde noch offen" }}</p>
+      <p class="etikett">Wurf {{ page.buchstabe }} · {{ page.mutter | default: "Hummel" }} &times; {% if vater != "" %}{{ vater }}{% else %}Rüde noch offen{% endif %}</p>
       <h1>Der {{ page.buchstabe }}-Wurf</h1>
       {% include status.html s=page.status %}
       {% if page.einleitung and page.einleitung != "" %}<p class="vorspann">{{ page.einleitung }}</p>{% endif %}
@@ -17,7 +29,7 @@ layout: grund
 
   <dl class="eckdaten">
     <div><dt>Mutter</dt><dd>{{ page.mutter | default: "Hummel" }}</dd></div>
-    <div><dt>Vater</dt><dd>{{ page.vater.name | default: "noch offen" }}</dd></div>
+    <div><dt>Vater</dt><dd>{% if vater != "" %}{{ vater }}{% else %}noch offen{% endif %}</dd></div>
     {% if page.deckdatum and page.deckdatum != "" %}<div><dt>Gedeckt</dt><dd>{% include datum.html d=page.deckdatum kurz=true %}</dd></div>{% endif %}
     {% if page.geburt and page.geburt != "" %}
     <div><dt>Geboren</dt><dd>{% include datum.html d=page.geburt kurz=true %}</dd></div>
@@ -35,12 +47,12 @@ layout: grund
     {{ content }}
   </div>
 
-  {% if page.vater.name and page.vater.name != "" %}
+  {% if vater != "" %}
   <section class="abschnitt">
     <h2>Die Eltern</h2>
     <div class="eltern">
       <figure class="eltern__teil">
-        <div class="abzug">{% include foto.html src=page.mutter_foto alt=page.mutter %}</div>
+        <div class="abzug">{% include foto.html src=mutterfoto alt=page.mutter %}</div>
         <figcaption>
           <span class="etikett">Mutter</span>
           <strong>{{ page.mutter | default: "Hummel" }}</strong>
@@ -48,10 +60,10 @@ layout: grund
         </figcaption>
       </figure>
       <figure class="eltern__teil">
-        <div class="abzug abzug--rechts">{% include foto.html src=page.vater.foto alt=page.vater.name %}</div>
+        <div class="abzug abzug--rechts">{% include foto.html src=page.vater.foto alt=vater %}</div>
         <figcaption>
           <span class="etikett">Vater</span>
-          <strong>{{ page.vater.name | default: "noch offen" }}</strong>
+          <strong>{{ vater }}</strong>
           {% if page.vater.text and page.vater.text != "" %}<span>{{ page.vater.text }}</span>{% endif %}
         </figcaption>
       </figure>
@@ -80,8 +92,8 @@ layout: grund
 
   <section class="abschnitt">
     <h2>Tagebuch zum {{ page.buchstabe }}-Wurf</h2>
-    {% if eintraege.size > 0 %}
-      {% include eintragsliste.html eintraege=eintraege %}
+    {% if wurf_urls != "" %}
+      {% include eintragsliste.html eintraege=site.posts nur=wurf_urls %}
     {% else %}
       <p class="hinweis">Noch keine Einträge – das erste folgt bald.</p>
     {% endif %}

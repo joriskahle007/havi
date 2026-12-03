@@ -20,7 +20,15 @@ Erreichbar unter: https://havis-aufderhaar.de
 
 Inhalte lassen sich bequem im Browser pflegen, auch am Handy: **https://havis-aufderhaar.de/admin** (leitet weiter zu Pages CMS).
 
-Dort gibt es vier Bereiche: **Welpen**, **Tagebuch**, **Würfe** und **Hummel**. Fotos lassen sich direkt hochladen. Nach dem Speichern ist die Änderung nach etwa einer Minute auf der Seite.
+Dort gibt es nur drei Bereiche:
+
+| Bereich | Wofür |
+|---|---|
+| **Neuigkeiten** | Das Wichtigste: Überschrift, Datum, Text und Fotos. Wählt man Welpen aus, erscheint die Neuigkeit auch auf deren Seite. |
+| **Welpen** | Jeden Welpen einmal anlegen: Name, Wurf, Geschlecht, Foto … |
+| **Würfe** | Einmal pro Wurf: Buchstabe, Status, Vater, Geburtstag |
+
+Nach dem Speichern ist die Änderung nach etwa einer Minute auf der Seite.
 
 **Einmalige Einrichtung (Repository-Besitzer):**
 1. https://app.pagescms.org öffnen und **mit GitHub anmelden**.
@@ -33,14 +41,15 @@ Die Oberfläche von Pages CMS ist englisch, alle Felder sind aber deutsch beschr
 
 ## Welpen
 
-Jeder Welpe ist eine eigene Datei in `_welpen/` (z. B. `_welpen/a-amy.md`) und bekommt eine eigene Seite unter `/welpen/a-amy/`. Darauf stehen:
+Jeder Welpe ist eine eigene Datei in `_welpen/` (z. B. `_welpen/A-Amy.md`) und hat eine eigene Seite. Darauf stehen Foto, Steckbrief, ein Text über den Welpen und alle **Neuigkeiten**, in denen er ausgewählt wurde (Feld `welpen:` im Tagebucheintrag). Das Alter wird automatisch aus dem Geburtstag des Wurfs berechnet: „12. Lebenstag, 2. Lebenswoche“ und später „5 Monate alt“.
 
-- Porträt, Geschlecht, Farbe, Halsbandfarbe und Status
-- seine Geschichte
-- eine **Gewichtskurve** (Liste aus Datum und Gramm)
-- **Neuigkeiten** mit Datum, Text und Fotos. Das Alter wird automatisch aus dem Geburtstag des Wurfs berechnet: „12. Lebenstag, 2. Lebenswoche“ und später „5 Monate alt“. So können die neuen Familien auch nach dem Auszug weiter verfolgen, wie es ihrem Hund geht.
+Optional, nur direkt in der Datei: eine Gewichtsliste
 
-Die Welpen erscheinen automatisch auf der Wurfseite, der Übersicht **Welpen** und der Startseite.
+```yaml
+gewichte:
+  - { datum: 2027-04-01, gramm: 180 }
+  - { datum: 2027-04-08, gramm: 360 }
+```
 
 ## 2. Erst einmal anpassen
 

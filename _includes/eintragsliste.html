@@ -1,9 +1,15 @@
 {%- comment -%}
   Liste von Tagebucheinträgen.  {% include eintragsliste.html eintraege=site.posts %}
+  Optional nur=…  : nur Einträge, deren URL (|url|) in diesem Text vorkommt.
 {%- endcomment -%}
 <ol class="liste">
   {%- for e in include.eintraege %}
-  {%- assign e_wurf = e.wurf | default: "" %}
+  {%- if include.nur -%}{%- capture e_key -%}|{{ e.url }}|{%- endcapture -%}{%- unless include.nur contains e_key -%}{%- continue -%}{%- endunless -%}{%- endif -%}
+  {%- assign e_wurf = e.wurf | default: "" -%}
+  {%- if e_wurf == "" and e.welpen.size > 0 -%}
+    {%- assign e_welpe = site.welpen | where: "name", e.welpen[0] | first -%}
+    {%- assign e_wurf = e_welpe.wurf | default: "" -%}
+  {%- endif %}
   <li class="liste__eintrag" data-wurf="{% if e_wurf != "" %}{{ e_wurf }}{% else %}hummel{% endif %}">
     <a href="{{ e.url | relative_url }}">
       <time class="liste__datum" datetime="{{ e.date | date: '%Y-%m-%d' }}">{% include datum.html d=e.date kurz=true %}</time>
@@ -11,7 +17,7 @@
         <span class="liste__titel">{{ e.title }}</span>
         <span class="liste__auszug">{{ e.beschreibung | default: e.excerpt | strip_html | normalize_whitespace | truncatewords: 26 }}</span>
       </span>
-      <span class="liste__meta">{% if e_wurf != "" %}{{ e_wurf }}-Wurf{% else %}Hummel{% endif %}{% if e.bilder.size > 0 %} · {{ e.bilder.size }} Foto{% if e.bilder.size > 1 %}s{% endif %}{% endif %}</span>
+      <span class="liste__meta">{% if e.welpen.size > 0 %}{{ e.welpen | join: ", " }}{% elsif e_wurf != "" %}{{ e_wurf }}-Wurf{% else %}Hummel{% endif %}{% if e.bilder.size > 0 %} · {{ e.bilder.size }} Foto{% if e.bilder.size > 1 %}s{% endif %}{% endif %}</span>
     </a>
   </li>
   {%- endfor %}
